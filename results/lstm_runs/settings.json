@@ -1,0 +1,44 @@
+[
+  {
+    "model": "ordinary_shared",
+    "seed": 13,
+    "width": 32,
+    "epochs": 64,
+    "parameters": 8902
+  },
+  {
+    "model": "ordinary_shared",
+    "seed": 37,
+    "width": 32,
+    "epochs": 64,
+    "parameters": 8902
+  },
+  {
+    "model": "ordinary_shared",
+    "seed": 61,
+    "width": 32,
+    "epochs": 64,
+    "parameters": 8902
+  },
+  {
+    "model": "constrained_shared",
+    "seed": 13,
+    "width": 32,
+    "epochs": 26,
+    "parameters": 8970
+  },
+  {
+    "model": "constrained_shared",
+    "seed": 37,
+    "width": 32,
+    "epochs": 26,
+    "parameters": 8970
+  },
+  {
+    "model": "constrained_shared",
+    "seed": 61,
+    "width": 32,
+    "epochs": 26,
+    "parameters": 8970
+  }
+]
