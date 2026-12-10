@@ -129,7 +129,7 @@ def run(folder, background, workers, max_fun, resume_weights=None, output_dir=No
     train_keys = [key for key in DESIGNS if key[1] == 2019]
     test_keys = [key for key in DESIGNS if key[1] == 2020]
     train_rows, test_rows = group_ids(train, train_keys), group_ids(test, test_keys)
-    MODEL_CLASS = LeafAllocationMLP
+    MODEL_CLASS = AnchoredLeafAllocationMLP
     PARTITION_CLASS = LeafAllocation
     model = MODEL_CLASS()
     initial = parameters_to_vector(model.parameters()).detach().numpy().copy()
@@ -142,7 +142,7 @@ def run(folder, background, workers, max_fun, resume_weights=None, output_dir=No
     if output_dir is not None:
         output = Path(output_dir)
     else:
-        output = HERE / f"diff_free_{background}{suffix}"
+        output = HERE / f"allocation_refit_{background}{suffix}"
     output.mkdir(exist_ok=True)
     trace = []
     with mp.get_context("fork").Pool(workers, initializer=trial.quiet_worker) as pool:
@@ -211,6 +211,7 @@ def run(folder, background, workers, max_fun, resume_weights=None, output_dir=No
     pd.DataFrame(scores).to_csv(output / "scores.csv", index=False)
     (output / "fit.json").write_text(json.dumps({
         "training_year": 2019, "test_year": 2020, "background": background,
+        "anchored_at_zero_during_training": True,
         "evaluations": len(trace), "optimizer_message": str(fit.message), "best_weights": list(best),
         "training_objective": cache[best][0], "runtime_seconds": perf_counter()-start,
         "resumed_from": str(resume_weights) if resume_weights else None,
@@ -223,9 +224,8 @@ def run(folder, background, workers, max_fun, resume_weights=None, output_dir=No
 def replay(folder, weights_path, output_dir, workers):
     """Score a saved fit after dividing by its multiplier at zero stress.
 
-    The training command writes the raw network response. The crop-variable
-    report uses this re-anchored response, so the leaf share matches the stock
-    tables when shoot nitrogen stress is zero.
+    The current report uses a fit anchored during training. This replay also
+    accepts checkpoints from earlier fits.
     """
     global DESIGNS, BACKEND, TUBER_TARGET, MODEL_CLASS, PARTITION_CLASS
     start = perf_counter()
@@ -253,6 +253,9 @@ def replay(folder, weights_path, output_dir, workers):
         raw = pool.map(group_worker, [(key, "test", vector, None) for key in test_keys], chunksize=1)
         predictions = {}
         for key, results in raw:
+            # Fit runs return a loss-and-gradient pair. This replay asks for test runs.
+            if not isinstance(results, dict):
+                raise TypeError("A test worker must return named predictions")
             for name, prediction in results.items():
                 predictions.setdefault(name, np.full(test.observed.shape, np.nan))[test_rows[key]] = prediction
     scores, matched = [], []

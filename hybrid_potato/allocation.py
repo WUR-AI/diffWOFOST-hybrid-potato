@@ -63,10 +63,9 @@ class LeafAllocationMLP(nn.Module):
 
 
 class AnchoredLeafAllocationMLP(LeafAllocationMLP):
-    """The saved network, divided by its multiplier at zero stress.
+    """Keep the leaf share equal to the stock value at zero stress.
 
-    Training scores ``forward``. The crop-variable report scores this class,
-    so the multiplier is 1 when shoot nitrogen stress is 0.
+    Apply the same normalized response during fitting and evaluation.
     """
 
     names = ("free_anchored_at_zero",)
@@ -145,8 +144,8 @@ class LeafAllocation(DVS_Partitioning_N):
 def fit_allocation(inputs, output, workers, evaluations, seed):
     """Fit the network through diffWOFOST on 2019 data and score it on 2020.
 
-    The score uses the raw network. That response can differ from 1 at zero
-    stress. Use ``replay_allocation`` for the curve in the crop-variable report.
+    Each training simulation anchors the multiplier at 1 at zero stress.
+    Use ``replay_allocation`` to score saved weights.
     """
     from . import train as diff_train
 

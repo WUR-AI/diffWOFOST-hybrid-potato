@@ -26,9 +26,9 @@ The report compares five models.
 4. An LSTM for six crop variables.
 5. The same LSTM with one growth phase and one decline phase for leaf area and leaf mass.
 
-Saved weights for model 3 are in `results/diff_free_alternative`. Models 1 and 2 have no learned weights. Saved weights for models 4 and 5 are in `results/lstm_runs`.
+Saved weights and scores for model 3 are in `results/anchored_refit`. Models 1 and 2 have no learned weights. Saved weights for models 4 and 5 are in `results/lstm_runs`.
 
-Model 3 in the report is that saved network divided by its value at zero stress, so the multiplier starts at 1. The checkpoint itself is about 0.886 there. Training writes the raw response. Replay writes the report response.
+The report uses a multiplier of 1 at zero nitrogen stress, so the leaf share equals the stock WOFOST share at that point. The report fit enforces this during training and evaluation. It starts from the earlier allocation fit in `results/diff_free_alternative` and uses only 2019 observations during refitting.
 
 PCSE must be exactly 6.1.0. Both workflows reject any other version.
 
@@ -37,11 +37,11 @@ PCSE must be exactly 6.1.0. Both workflows reject any other version.
 ```bash
 pip install -e .
 python -m hybrid_potato.allocation --inputs data --output results/allocation_refit
-python -m hybrid_potato.allocation --replay results/diff_free_alternative/allocation_weights.pt --output results/diff_free_anchored
+python -m hybrid_potato.allocation --replay results/anchored_refit/allocation_weights.pt --output results/anchored_replay
 python -m hybrid_potato.lstm --inputs data --output results/lstm_runs
 ```
 
-Refitting uses 2019 and scores 2020 with the raw multiplier. The replay command scores the same weights on 2020 after dividing by the zero-stress multiplier. The saved runs are already in `results/`.
+Refitting uses 2019 and scores 2020. The replay command reproduces the report model from its saved weights. The refit and replay write to separate output directories.
 
 ## Licence
 
