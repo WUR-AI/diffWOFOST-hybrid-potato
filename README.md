@@ -16,12 +16,17 @@ hybrid models receive a network.
 | `hybrid_potato/` | Trial loader, crop component, trainer, and the canopy LSTMs |
 | `data/` | Corrected fertiliser schedules and the published trial inputs |
 | `results/` | 2019 fits scored on 2020 |
-| `docs/tenden_nitrogen_process_learning_crop_variables.pdf` | 2020 comparison, with daily trajectories |
+| `docs/tenden_nitrogen_process_learning_crop_variables.pdf` | 2020 comparison for the five models below |
 
-`results/diff_author` is the published Berghuijs run. `results/diff_alternative`
-is the one-parameter decay. `results/diff_direct_alternative` is the monotone
-network. `results/diff_free_alternative` is the free stress network.
-`results/lstm_constraint_comparison` is the constrained canopy LSTM.
+The report compares five models.
+
+1. Berghuijs rerun. Published crop and soil inputs, with the corrected fertiliser schedule.
+2. Berghuijs plus uptake and tuber target. Maximum nitrogen uptake is 7.2 kg N/ha/day and the tuber nitrogen target is 1.4% of dry matter.
+3. The same uptake and tuber settings, with `LeafAllocationMLP` changing the leaf share.
+4. An LSTM for six crop variables.
+5. The same LSTM with one growth phase and one decline phase for leaf area and leaf mass.
+
+Saved weights for model 3 are in `results/diff_free_alternative`. Saved LSTM weights for models 4 and 5 are in `results/lstm_constraint_comparison`. Models 1 and 2 have no learned weights.
 
 ## Run
 

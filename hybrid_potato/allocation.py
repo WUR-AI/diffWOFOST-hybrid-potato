@@ -10,6 +10,7 @@ from argparse import ArgumentParser
 import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import torch
@@ -79,8 +80,9 @@ class LeafAllocation(DVS_Partitioning_N):
     """
 
     nn_model = Instance(torch.nn.Module)
-    nitrogen_parameters = None
-    critical_table = None
+    # None until initialize(); the class attribute must exist so PCSE allows assignment.
+    nitrogen_parameters: SimpleNamespace | None = None
+    critical_table: Afgen | None = None
 
     def initialize(self, day, kiosk, parvalues, nn_model, nitrogen_parameters, shape=None):
         super().initialize(day, kiosk, parvalues, shape)
@@ -92,9 +94,11 @@ class LeafAllocation(DVS_Partitioning_N):
         base = super().calc_rates(day, drv)
         kiosk = self.kiosk
         parameters = self.nitrogen_parameters
+        critical_table = self.critical_table
+        assert parameters is not None and critical_table is not None
         development = kiosk["DVS"]
         leaf, stem = kiosk["WLV"], kiosk["WST"]
-        critical_fraction = parameters.NCRIT_FR * self.critical_table(development)
+        critical_fraction = parameters.NCRIT_FR * critical_table(development)
         critical = critical_fraction * (leaf + parameters.NMAXST_FR * stem)
         residual = parameters.NRESIDLV * leaf + parameters.NRESIDST * stem
         actual = kiosk["NamountLV"] + kiosk["NamountST"]
@@ -125,16 +129,7 @@ def fit_allocation(inputs, output, workers, evaluations, seed):
         with patch("os.path.expanduser", side_effect=lambda path: home if path == "~" else expand(path)):
             # The loss uses early LAI and leaf mass levels plus paired N2–N0 responses.
             # L-BFGS-B receives gradients through LeafAllocation.calc_rates.
-            diff_train.run(
-                inputs,
-                "alternative",
-                workers,
-                evaluations,
-                free_stress=True,
-                allocation_network=LeafAllocationMLP,
-                partitioning_component=LeafAllocation,
-                output_dir=output,
-            )
+            diff_train.run(inputs, "alternative", workers, evaluations, output_dir=output)
 
 
 if __name__ == "__main__":

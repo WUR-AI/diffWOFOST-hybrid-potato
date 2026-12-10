@@ -2,7 +2,6 @@
 from argparse import ArgumentParser
 import gc
 import json
-from math import expm1, log
 import multiprocessing as mp
 import os
 from pathlib import Path
@@ -14,117 +13,14 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 import torch
-from torch import nn
-from torch.nn.functional import softplus
 from torch.nn.utils import parameters_to_vector, vector_to_parameters
 
+from .allocation import LeafAllocation, LeafAllocationMLP
 from .paths import RESULTS as HERE
 from .probe import setup_backend, trial
 from .residuals import CanopyResiduals
 
-MODEL_NAMES = ("DVS_MLP", "N_scalar", "N_MLP")
 PARTITION_CLASS = None
-
-
-class AllocationMLP(nn.Module):
-    """Predict the logit of the allocation response strength from development stage."""
-
-    def __init__(self, initial_strength):
-        super().__init__()
-        self.layers = nn.Sequential(nn.Linear(1, 2), nn.Tanh(), nn.Linear(2, 1)).double()
-        with torch.no_grad():
-            self.layers[0].weight.copy_(torch.tensor([[.85], [-.65]], dtype=torch.float64))
-            self.layers[0].bias.copy_(torch.tensor([.12, -.19], dtype=torch.float64))
-            self.layers[2].weight.copy_(torch.tensor([[.065, -.071]], dtype=torch.float64))
-            self.layers[2].bias.fill_(log(expm1(initial_strength)))
-
-    def forward(self, exposure, dvs):
-        stage = dvs.clamp(0, 2).unsqueeze(-1) - .5
-        strength = softplus(self.layers(stage).squeeze(-1))
-        return torch.exp(-exposure * strength)
-
-
-class AllocationModels(nn.Module):
-    names = MODEL_NAMES
-    unpenalized = (0, 7, 14)
-
-    def __init__(self):
-        super().__init__()
-        self.scalar = nn.Parameter(torch.tensor(1., dtype=torch.float64))
-        self.stage = AllocationMLP(.2)
-        self.nitrogen = AllocationMLP(1.)
-
-    def multiplier(self, stress, dvs, members, with_stock):
-        stacked = [
-            self.stage(torch.ones_like(stress[:members]), dvs[:members]),
-            torch.exp(-self.scalar * stress[members:2 * members]),
-            self.nitrogen(stress[2 * members:3 * members], dvs[2 * members:3 * members]),
-        ]
-        if with_stock:
-            stacked.append(torch.ones_like(stress[3 * members:]))
-        return torch.cat(stacked)
-
-
-class DirectNitrogenMLP(nn.Module):
-    """Learn a bounded monotone leaf-allocation factor directly from N stress."""
-
-    names = ("N_direct_MLP",)
-    unpenalized = ()
-
-    def __init__(self):
-        super().__init__()
-        self.slopes = nn.Parameter(torch.tensor([.15, .55, .25], dtype=torch.float64))
-        self.hidden_biases = nn.Parameter(torch.tensor([-.15, -.5, -.8], dtype=torch.float64))
-        self.outputs = nn.Parameter(torch.tensor([1.2, 1.4, 1.3], dtype=torch.float64))
-
-    def forward(self, stress):
-        baseline = torch.tanh(self.hidden_biases)
-        response = torch.tanh(stress.unsqueeze(-1) * softplus(self.slopes) + self.hidden_biases)
-        decrease = ((response - baseline) * softplus(self.outputs)).sum(dim=-1)
-        return 2. * torch.sigmoid(-decrease)
-
-    def multiplier(self, stress, dvs, members, with_stock):
-        output = self(stress[:members])
-        return torch.cat((output, torch.ones_like(stress[members:]))) if with_stock else output
-
-
-class WeakStartDirectNitrogenMLP(DirectNitrogenMLP):
-    def __init__(self):
-        super().__init__()
-        with torch.no_grad():
-            self.outputs.copy_(torch.tensor([-.4, -.2, 0.], dtype=torch.float64))
-
-
-class FreeStressMLP(nn.Module):
-    """Leaf-share multiplier as a free function of nitrogen stress.
-
-    Eight tanh units, then an exponential so the factor stays positive.
-    The exponential is clipped to about 0.03–1.8 so a trial step cannot
-    hand the crop a negative stem fraction. Nothing in the network forces
-    the curve to start at 1 or to fall as stress rises.
-    """
-
-    names = ("N_free",)
-    unpenalized = ()
-
-    def __init__(self):
-        super().__init__()
-        self.hidden = nn.Linear(1, 8).double()
-        self.out = nn.Linear(8, 1).double()
-        with torch.no_grad():
-            self.hidden.weight.normal_(0., .3)
-            self.hidden.bias.zero_()
-            self.out.weight.zero_()
-            self.out.bias.zero_()
-
-    def forward(self, stress):
-        hidden = torch.tanh(self.hidden(stress.unsqueeze(-1)))
-        raw = self.out(hidden).squeeze(-1)
-        return torch.exp(raw.clamp(-3.5, .6))
-
-    def multiplier(self, stress, dvs, members, with_stock):
-        output = self(stress[:members])
-        return torch.cat((output, torch.ones_like(stress[members:]))) if with_stock else output
 
 
 def group_predictions(design, model=None, *, phase):
@@ -211,8 +107,7 @@ def group_ids(design, blocks):
         index=False, name=None)]) for key in blocks}
 
 
-def run(folder, background, workers, max_fun, direct=False, weak_start=False, resume_weights=None,
-        free_stress=False, allocation_network=None, partitioning_component=None, output_dir=None):
+def run(folder, background, workers, max_fun, resume_weights=None, output_dir=None):
     global DESIGNS, BACKEND, TUBER_TARGET, MODEL_CLASS, PARTITION_CLASS
     start = perf_counter()
     TUBER_TARGET = None if background == "author" else .014
@@ -226,15 +121,8 @@ def run(folder, background, workers, max_fun, direct=False, weak_start=False, re
     train_keys = [key for key in DESIGNS if key[1] == 2019]
     test_keys = [key for key in DESIGNS if key[1] == 2020]
     train_rows, test_rows = group_ids(train, train_keys), group_ids(test, test_keys)
-    if free_stress:
-        MODEL_CLASS = allocation_network or FreeStressMLP
-    elif weak_start:
-        MODEL_CLASS = WeakStartDirectNitrogenMLP
-    elif direct:
-        MODEL_CLASS = DirectNitrogenMLP
-    else:
-        MODEL_CLASS = AllocationModels
-    PARTITION_CLASS = partitioning_component
+    MODEL_CLASS = LeafAllocationMLP
+    PARTITION_CLASS = LeafAllocation
     model = MODEL_CLASS()
     initial = parameters_to_vector(model.parameters()).detach().numpy().copy()
     if resume_weights is not None:
@@ -242,15 +130,11 @@ def run(folder, background, workers, max_fun, direct=False, weak_start=False, re
         if recovered.shape != initial.shape or not np.isfinite(recovered).all():
             raise ValueError("The checkpoint weights do not match this allocation model")
         initial = recovered
-    suffix = ("_weak_start" if weak_start else "") + ("_resumed" if resume_weights else "")
+    suffix = "_resumed" if resume_weights else ""
     if output_dir is not None:
         output = Path(output_dir)
-    elif free_stress:
-        output = HERE / f"diff_free_{background}{suffix}"
-    elif direct:
-        output = HERE / f"diff_direct_{background}{suffix}"
     else:
-        output = HERE / f"diff_{background}"
+        output = HERE / f"diff_free_{background}{suffix}"
     output.mkdir(exist_ok=True)
     trace = []
     with mp.get_context("fork").Pool(workers, initializer=trial.quiet_worker) as pool:
@@ -294,13 +178,9 @@ def run(folder, background, workers, max_fun, direct=False, weak_start=False, re
                 }, indent=2) + "\n")
             return cache[key]
 
-        if direct or free_stress:
-            bounds = [(-7., 7.)] * len(initial)
-        else:
-            bounds = [(0., 7.)] + [(-7., 7.)] * (len(initial)-1)
+        bounds = [(-7., 7.)] * len(initial)
         fit = minimize(objective, initial, jac=True, bounds=bounds, method="L-BFGS-B",
-                       options=dict(maxiter=max_fun, maxfun=max_fun, ftol=1.e-5 if weak_start else .001,
-                                    gtol=1.e-4 if weak_start else .001, maxls=4))
+                       options=dict(maxiter=max_fun, maxfun=max_fun, ftol=.001, gtol=.001, maxls=4))
         best = min(cache, key=lambda key: cache[key][0])
         print(f"{background}: fit complete, evaluating 2020 ({fit.message})", flush=True)
         predictions = collect(dispatch(test_keys, "test", best), test_rows, test.observed.shape)
@@ -313,11 +193,9 @@ def run(folder, background, workers, max_fun, direct=False, weak_start=False, re
             for metric in test.metrics(predicted, None if irrigation == "all" else irrigation):
                 scores.append(dict(model=name, year=2020, irrigation=irrigation, **metric))
     vector_to_parameters(torch.tensor(best, dtype=torch.float64), model.parameters())
-    curve = None
-    if free_stress or direct:
-        grid = torch.linspace(0., 1., 21, dtype=torch.float64)
-        with torch.no_grad():
-            curve = [round(float(value), 4) for value in model(grid)]
+    grid = torch.linspace(0., 1., 21, dtype=torch.float64)
+    with torch.no_grad():
+        curve = [round(float(value), 4) for value in model(grid)]
     torch.save(model.state_dict(), output / "allocation_weights.pt")
     pd.concat(matched, ignore_index=True).to_csv(output / "matched.csv", index=False)
     pd.DataFrame(scores).to_csv(output / "scores.csv", index=False)
@@ -338,19 +216,10 @@ if __name__ == "__main__":
     parser.add_argument("background", choices=["author", "alternative"])
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--max-fun", type=int, default=9)
-    parser.add_argument("--direct-n", action="store_true", help="Learn the monotone N response directly")
-    parser.add_argument("--free-stress", action="store_true",
-                        help="Learn an unconstrained multiplier from nitrogen stress alone")
-    parser.add_argument("--weak-start", action="store_true", help="Start direct N learning with a weak response")
     parser.add_argument("--resume-weights", type=Path, help="Start from a saved 2019 fit checkpoint")
     args = parser.parse_args()
-    if args.weak_start and not args.direct_n:
-        parser.error("--weak-start requires the direct-N network")
-    if args.free_stress and (args.direct_n or args.weak_start):
-        parser.error("--free-stress is a separate model from the direct-N network")
     torch.set_num_threads(1)
     expand = os.path.expanduser
     with tempfile.TemporaryDirectory(prefix="tenden-diff-train-") as workdir:
         with patch("os.path.expanduser", side_effect=lambda path: workdir if path == "~" else expand(path)):
-            run(args.input, args.background, args.workers, args.max_fun, args.direct_n, args.weak_start,
-                args.resume_weights, args.free_stress)
+            run(args.input, args.background, args.workers, args.max_fun, args.resume_weights)
