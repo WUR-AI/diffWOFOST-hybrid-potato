@@ -1,0 +1,20 @@
+{
+  "training_year": 2019,
+  "test_year": 2020,
+  "background": "alternative",
+  "evaluations": 2,
+  "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "best_weights": [
+    0.15877919951664624,
+    0.561484875530095,
+    0.25865412281959893,
+    -0.1507014007466091,
+    -0.4914378413142233,
+    -0.7887576745235333,
+    1.2066901380450579,
+    1.4084398313644064,
+    1.3051943597196085
+  ],
+  "training_objective": 0.3180230264837918,
+  "runtime_seconds": 99.3526458769993
+}

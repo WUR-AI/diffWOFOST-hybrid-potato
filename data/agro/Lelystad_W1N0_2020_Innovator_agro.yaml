@@ -1,0 +1,44 @@
+Version: 1.0
+AgroManagement:
+- 2020-04-09:
+    CropCalendar:
+      crop_name: potato
+      variety_name: Innovator
+      crop_start_date: 2020-04-20
+      crop_start_type: sowing
+      crop_end_date: 2020-09-23
+      crop_end_type: harvest
+      max_duration: 400
+    TimedEvents:
+    - event_signal: irrigate
+      name: Irrigation application table
+      comment: All irrigation amounts in cm
+      events_table:
+      - 2020-05-27:
+          amount: 0.38
+          efficiency: 1
+      - 2020-05-28:
+          amount: 0.76
+          efficiency: 1
+      - 2020-05-29:
+          amount: 0.38
+          efficiency: 1
+      - 2020-05-30:
+          amount: 0.38
+          efficiency: 1
+      - 2020-05-31:
+          amount: 0.38
+          efficiency: 1
+      - 2020-06-01:
+          amount: 0.38
+          efficiency: 1
+      - 2020-06-02:
+          amount: 0.38
+          efficiency: 1
+      - 2020-06-03:
+          amount: 0.38
+          efficiency: 1
+      - 2020-06-04:
+          amount: 0.38
+          efficiency: 1
+    StateEvents: null

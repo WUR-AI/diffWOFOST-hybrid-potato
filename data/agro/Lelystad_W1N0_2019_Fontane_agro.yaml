@@ -1,0 +1,50 @@
+Version: 1.0
+AgroManagement:
+- 2019-04-09:
+    CropCalendar:
+      crop_name: potato
+      variety_name: Fontane
+      crop_start_date: 2019-04-25
+      crop_start_type: sowing
+      crop_end_date: 2019-10-02
+      crop_end_type: harvest
+      max_duration: 400
+    TimedEvents:
+    - event_signal: irrigate
+      name: Irrigation application table
+      comment: All irrigation amounts in cm
+      events_table:
+      - 2019-07-23:
+          amount: 0.16
+          efficiency: 1
+      - 2019-07-24:
+          amount: 0.48
+          efficiency: 1
+      - 2019-07-25:
+          amount: 0.48
+          efficiency: 1
+      - 2019-07-26:
+          amount: 0.48
+          efficiency: 1
+      - 2019-07-27:
+          amount: 0.48
+          efficiency: 1
+      - 2019-07-28:
+          amount: 0.48
+          efficiency: 1
+      - 2019-07-29:
+          amount: 0.48
+          efficiency: 1
+      - 2019-07-30:
+          amount: 0.48
+          efficiency: 1
+      - 2019-07-31:
+          amount: 0.32
+          efficiency: 1
+      - 2019-08-01:
+          amount: 0.32
+          efficiency: 1
+      - 2019-08-02:
+          amount: 0.16
+          efficiency: 1
+    StateEvents: null

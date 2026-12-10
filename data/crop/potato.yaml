@@ -1,0 +1,2199 @@
+CropParameters:
+  EcoTypes:
+    potato:
+      AMAX_LNB: &id001
+      - 0.0
+      - specific leaf nitrogen below which there is no photosynthesis
+      - - kg N ha-1
+      AMAX_REF: &id080
+      - 30.0
+      - maximum leaf CO2 assimilation rate
+      - - kg.ha-1.hr-1
+      AMAX_SLP: &id002
+      - 3.24
+      - slope of relationship between maximum leaf photosynthesis rate and specific
+        leaf nitrogen
+      - - kg CO2 ha-1 h-1 (kg N m-2)-1
+      CFET: &id003
+      - 1.0
+      - correction factor transpiration rate
+      - - '-'
+      CO2AMAXTB: &id004
+      - - 40.0
+        - 0.0
+        - 360.0
+        - 1.0
+        - 720.0
+        - 1.6
+        - 1000.0
+        - 1.9
+        - 2000.0
+        - 1.9
+      - multiplication factor for AMAX to account for an increasing CO2 concentration
+      - - PPM
+        - '-'
+      CO2EFFTB: &id005
+      - - 40.0
+        - 0.0
+        - 360.0
+        - 1.0
+        - 720.0
+        - 1.11
+        - 1000.0
+        - 1.11
+        - 2000.0
+        - 1.11
+      - multiplication factor for EFF to account for an increasing CO2 concentration
+      - - PPM
+        - '-'
+      CO2TRATB: &id006
+      - - 40.0
+        - 0.0
+        - 360.0
+        - 1.0
+        - 720.0
+        - 0.9
+        - 1000.0
+        - 0.9
+        - 2000.0
+        - 0.9
+      - multiplication factor for maximum transpiration rate TRAMX to account for
+        an increasing CO2 concentration
+      - - PPM
+        - '-'
+      CVL: &id007
+      - 0.72
+      - efficiency of conversion into leaves
+      - - mass.mass-1
+      CVO: &id008
+      - 0.85
+      - efficiency of conversion into storage organs
+      - - mass.mass-1
+      CVR: &id009
+      - 0.72
+      - efficiency of conversion into roots
+      - - mass.mass-1
+      CVS: &id010
+      - 0.69
+      - efficiency of conversion into stems
+      - - mass.mass-1
+      DEPNR: &id011
+      - 3.0
+      - crop group number for soil water depletion
+      - - '-'
+      DLC: &id012
+      - -99.0
+      - critical daylength (lower threshold)
+      - - hr
+      DLO: &id013
+      - -99.0
+      - optimum daylength for development
+      - - hr
+      DTSMTB: &id014
+      - - 0.0
+        - 0.0
+        - 2.0
+        - 0.0
+        - 13.0
+        - 11.0
+        - 30.0
+        - 28.0
+      - daily increase in temperature sum as function of daily average temperature
+      - - C
+        - C
+      DVSEND: &id015
+      - 2.0
+      - development stage at harvest (= 2.0 at maturity)
+      - - '-'
+      DVSI: &id016
+      - 0.0
+      - Initial development stage
+      - - '-'
+      DVS_N_TRANSL: &id017
+      - 0.8
+      - development stage above which N translocation to storage organs does occur
+      - - '-'
+      EFFTB: &id081
+      - - 0.0
+        - 0.45
+        - 40.0
+        - 0.45
+      - initial light-use efficiency single leaf as function of daily mean temperature
+      - - C
+        - kg.ha-1.hr-1.J-1.m2.s1
+      FLTB: &id018
+      - - 0.0
+        - 0.8
+        - 1.0
+        - 0.8
+        - 1.27
+        - 0.0
+        - 1.36
+        - 0.0
+        - 2.0
+        - 0.0
+      - fraction of total dry matter to leaves as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FOTB: &id019
+      - - 0.0
+        - 0.0
+        - 1.0
+        - 0.0
+        - 1.27
+        - 0.75
+        - 1.36
+        - 1.0
+        - 2.0
+        - 1.0
+      - fraction of total dry matter to storage organs as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FRTB: &id020
+      - - 0.0
+        - 0.2
+        - 1.0
+        - 0.2
+        - 1.36
+        - 0.0
+        - 2.0
+        - 0.0
+      - fraction of total dry matter to roots as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FSTB: &id021
+      - - 0.0
+        - 0.2
+        - 1.0
+        - 0.2
+        - 1.27
+        - 0.25
+        - 1.36
+        - 0.0
+        - 2.0
+        - 0.0
+      - fraction of total dry matter to stems as a function of DVS
+      - - '-'
+        - mass.mass-1
+      IAIRDU: &id022
+      - 0
+      - air ducts in roots present (=1) or not (=0)
+      - - NA
+      IDSL: &id023
+      - 0
+      - indicates whether pre-anthesis development depends on temperature (=0), plus
+        daylength (=1) , plus vernalization (=2)
+      - - NA
+      IOX: &id024
+      - 1
+      - Oxygen stress effect enabled (=1) or not (=0)
+      - - NA
+      KDIFTB: &id025
+      - - 0.0
+        - 1.0
+        - 2.0
+        - 1.0
+      - extinction coefficient for diffuse visible light as function of DVS
+      - - '-'
+        - '-'
+      KN: &id082
+      - 0.4
+      - Extinction coefficient of leaf N concentration with canopy depth
+      - - '-'
+      NCRIT_FR: &id026
+      - 1.0
+      - Critical N concentration as fraction of maximum N concentration
+      - - '-'
+      NFIX_FR: &id027
+      - 0.0
+      - fraction of crop nitrogen uptake by biological fixation
+      - - '-'
+      NMAXLV_TB: &id028
+      - - 0.0
+        - 0.06
+        - 0.4
+        - 0.05
+        - 0.7
+        - 0.045
+        - 1.0
+        - 0.045
+        - 2.0
+        - 0.04
+        - 2.1
+        - 0.04
+      - maximum N concentration in leaves as function of development stage in kg N
+        kg-1 dry biomass
+      - - '-'
+        - mass.mass-1
+      NMAXRT_FR: &id029
+      - 0.5
+      - maximum N concentration in roots as fraction of maximum N concentration in
+        leaves
+      - - '-'
+      NMAXSO: &id030
+      - 0.0136
+      - maximum P concentration in storage organs [kg N kg-1 dry biomass]
+      - - mass.mass-1
+      NMAXST_FR: &id031
+      - 0.5
+      - maximum N concentration in stems as fraction of maximum N concentration in
+        leaves
+      - - '-'
+      NRESIDLV: &id032
+      - 0.02
+      - residual N fraction in leaves [kg N kg-1 dry biomass]
+      - - mass.mass-1
+      NRESIDRT: &id033
+      - 0.01
+      - residual N fraction in roots [kg N kg-1 dry biomass]
+      - - mass.mass-1
+      NRESIDST: &id034
+      - 0.01
+      - residual N fraction in stems [kg N kg-1 dry biomass]
+      - - mass.mass-1
+      NSLLV_TB: &id035
+      - - 0.0
+        - 1.0
+        - 1.1
+        - 1.0
+        - 1.5
+        - 1.4
+        - 2.0
+        - 1.5
+        - 2.5
+        - 1.5
+      - Increament factor rate stems due to N stress
+      - - '-'
+      PERDL: &id036
+      - 0.03
+      - maximum relative death rate of leaves due to water stress
+      - - '-'
+      Q10: &id037
+      - 2.0
+      - relative increase in respiration rate per 10 degrees Celsius temperature increase
+      - - '-'
+      RDI: &id038
+      - 10.0
+      - initial rooting depth
+      - - cm
+      RDMCR: &id039
+      - 60.0
+      - maximum rooting depth
+      - - cm
+      RDRRTB: &id040
+      - - 0.0
+        - 0.0
+        - 1.5
+        - 0.0
+        - 1.51
+        - 0.02
+        - 2.0
+        - 0.02
+      - Relative death rate of stems as a function of DVS
+      - - '-'
+        - kg.kg-1.d-1
+      RDRSTB: &id041
+      - - 0.0
+        - 0.0
+        - 1.5
+        - 0.0
+        - 1.51
+        - 0.02
+        - 2.0
+        - 0.02
+      - relative death rate of roots as a function of DVS
+      - - '-'
+        - kg.kg-1.d-1
+      REALLOC_DVS: &id042
+      - 1.5411522633744854
+      REALLOC_EFFICIENCY: &id043
+      - 0.95
+      - Conversion efficiency of reallocated stem and leaf dry matter into storage
+        organ dry matter
+      - - kg.kg-1
+      REALLOC_LEAF_FRACTION: &id044
+      - 0.0
+      - Fraction of stem biomass that can be reallocated to the storage organs
+      - - kg.kg-1
+      REALLOC_LEAF_RATE: &id045
+      - 0.0
+      - Relative rate of reallocation of leaf biomass
+      - - d-1
+      REALLOC_STEM_FRACTION: &id046
+      - 0.4876543209876543
+      REALLOC_STEM_RATE: &id047
+      - 0.2803840877914952
+      REFCO2L: &id083
+      - 360
+      - CO2 level at which AMAX and EFF were measured
+      - - PPM
+      RFSETB: &id048
+      - - 0.0
+        - 1.0
+        - 2.0
+        - 1.0
+      - reduction factor for senescence as function of DVS
+      - - '-'
+        - '-'
+      RGRLAI: &id049
+      - 0.012
+      - maximum relative increase in LAI
+      - - d-1
+      RGRLAI_MIN: &id050
+      - 0.004
+      - maximum relative increase in LAI under maximum nitrogen stress
+      - - ha.ha-1.d-1
+      RML: &id051
+      - 0.03
+      - relative maintenance respiration rate of leaves
+      - - d-1
+      RMO: &id052
+      - 0.0045
+      - relative maintenance respiration rate of storage organs
+      - - d-1
+      RMR: &id053
+      - 0.01
+      - relative maintenance respiration rate of roots
+      - - d-1
+      RMS: &id054
+      - 0.015
+      - relative maintenance respiration rate of stems
+      - - d-1
+      RNUPTAKEMAX: &id055
+      - 7.2
+      - Maximum rate of daily nitrogen uptake
+      - - kg.ha-1.d-1
+      RRI: &id056
+      - 1.2
+      - maximum daily increase in rooting depth
+      - - cm.d-1
+      SLATB: &id084
+      - - 0.0
+        - 0.003
+        - 1.1
+        - 0.003
+        - 2.0
+        - 0.0015
+      - specific leaf area as a function of DVS
+      - - '-'
+        - ha.kg-1
+      SPA: &id057
+      - 0.0
+      - specific pod area
+      - - ha.kg-1
+      SPAN: &id058
+      - 37.0
+      - life span of leaves growing at 35 Celsius
+      - - d
+      SSATB: &id059
+      - - 0.0
+        - 0.0
+        - 2.0
+        - 0.0
+      - specific stem area as function of DVS
+      - - '-'
+        - ha.kg-1
+      TBASE: &id060
+      - 2.0
+      - lower threshold temperature for ageing of leaves
+      - - C
+      TBASEM: &id061
+      - 3.0
+      - Lower threshold temperature for emergence
+      - - C
+      TCNT: &id062
+      - 10
+      - time coefficient for N translocation to storage organs
+      - - d
+      TDWI: &id063
+      - 75.0
+      - initial total crop dry weight
+      - - kg.ha-1
+      TEFFMX: &id064
+      - 18.0
+      - maximum effective temperature for emergence
+      - - C
+      TMNFTB: &id065
+      - - 0.0
+        - 0.0
+        - 3.0
+        - 1.0
+      - reduction factor of gross assimilation rate as function of low minimum temperature
+      - - C
+        - '-'
+      TMPFTB: &id085
+      - - 0.0
+        - 0.01
+        - 3.0
+        - 0.01
+        - 10.0
+        - 0.75
+        - 15.0
+        - 1.0
+        - 20.0
+        - 1.0
+        - 26.0
+        - 0.75
+        - 33.0
+        - 0.01
+      - reduction factor of AMAX as function of average daytime (*not* daily)  temperature
+      - - C
+        - '-'
+      TSUM1: &id066
+      - 150
+      - temperature sum from emergence to anthesis
+      - - C.d
+      TSUM2:
+      - 1550
+      - temperature sum from anthesis to maturity
+      - - C.d
+      TSUMEM: &id086
+      - 170
+      - temperature sum from sowing to emergence
+      - - C.d
+      VERNBASE: &id067
+      - 14.0
+      - Base vernalization requirement
+      - - d
+      VERNDVS: &id068
+      - 0.3
+      - Critical DVS for vernalization to switch off
+      - - '-'
+      VERNRTB: &id069
+      - - -8.0
+        - 0.0
+        - -4.0
+        - 0.0
+        - 3.0
+        - 1.0
+        - 10.0
+        - 1.0
+        - 17.0
+        - 0.0
+        - 20.0
+        - 0.0
+      - Temperature response function for vernalization
+      - - C
+        - '-'
+      VERNSAT: &id070
+      - 70.0
+      - Saturated vernalization requirement
+      - - d
+    potato_nl:
+      AMAX_LNB: *id001
+      AMAX_REF: &id071
+      - 33.0
+      - maximum leaf CO2 assimilation rate
+      - - kg.ha-1.hr-1
+      AMAX_SLP: *id002
+      CFET: *id003
+      CO2AMAXTB: *id004
+      CO2EFFTB: *id005
+      CO2TRATB: *id006
+      CVL: *id007
+      CVO: *id008
+      CVR: *id009
+      CVS: *id010
+      DEPNR: *id011
+      DLC: *id012
+      DLO: *id013
+      DTSMTB: *id014
+      DVSEND: *id015
+      DVSI: *id016
+      DVS_N_TRANSL: *id017
+      EFFTB: &id072
+      - - 0.0
+        - 0.49
+        - 40.0
+        - 0.49
+      - initial light-use efficiency single leaf as function of daily mean temperature
+      - - C
+        - kg.ha-1.hr-1.J-1.m2.s1
+      FLTB: *id018
+      FOTB: *id019
+      FRTB: *id020
+      FSTB: *id021
+      IAIRDU: *id022
+      IDSL: *id023
+      IOX: *id024
+      KDIFTB: *id025
+      KN: &id073
+      - 0.4
+      - Extinction coefficient of leaf N concentration with canopy depth
+      - - '-'
+      NCRIT_FR: *id026
+      NFIX_FR: *id027
+      NMAXLV_TB: *id028
+      NMAXRT_FR: *id029
+      NMAXSO: *id030
+      NMAXST_FR: *id031
+      NRESIDLV: *id032
+      NRESIDRT: *id033
+      NRESIDST: *id034
+      NSLLV_TB: *id035
+      PERDL: *id036
+      Q10: *id037
+      RDI: *id038
+      RDMCR: *id039
+      RDRRTB: *id040
+      RDRSTB: *id041
+      REALLOC_DVS: *id042
+      REALLOC_EFFICIENCY: *id043
+      REALLOC_LEAF_FRACTION: *id044
+      REALLOC_LEAF_RATE: *id045
+      REALLOC_STEM_FRACTION: *id046
+      REALLOC_STEM_RATE: *id047
+      REFCO2L: &id074
+      - 400
+      - CO2 level at which AMAX and EFF were measured
+      - - PPM
+      RFSETB: *id048
+      RGRLAI: *id049
+      RGRLAI_MIN: *id050
+      RML: *id051
+      RMO: *id052
+      RMR: *id053
+      RMS: *id054
+      RNUPTAKEMAX: *id055
+      RRI: *id056
+      SLATB: &id075
+      - - 0.0
+        - 0.0017
+        - 1.0
+        - 0.0024
+        - 2.0
+        - 0.0024
+      - specific leaf area as a function of DVS
+      - - '-'
+        - ha.kg-1
+      SPA: *id057
+      SPAN: *id058
+      SSATB: *id059
+      TBASE: *id060
+      TBASEM: *id061
+      TCNT: *id062
+      TDWI: *id063
+      TEFFMX: *id064
+      TMNFTB: *id065
+      TMPFTB: &id076
+      - - 0.0
+        - 0.01
+        - 3.0
+        - 0.01
+        - 10.0
+        - 0.75
+        - 15.0
+        - 1.0
+        - 24.0
+        - 1.0
+        - 29.0
+        - 0.75
+        - 36.0
+        - 0.01
+      - reduction factor of AMAX as function of average daytime (*not* daily)  temperature
+      - - C
+        - '-'
+      TSUM1: *id066
+      TSUM2: &id077
+      - 2100
+      - temperature sum from anthesis to maturity
+      - - C.d
+      TSUMEM: &id078
+      - 255
+      - temperature sum from sowing to emergence
+      - - C.d
+      VERNBASE: *id067
+      VERNDVS: *id068
+      VERNRTB: *id069
+      VERNSAT: *id070
+  GenericC3:
+    AMAX_LNB: *id001
+    AMAX_SLP: *id002
+    CO2AMAXTB: *id004
+    CO2EFFTB: *id005
+    CO2TRATB: *id006
+  GenericC4:
+    CO2AMAXTB:
+    - - 40.0
+      - 0.0
+      - 360.0
+      - 1.0
+      - 720.0
+      - 1.0
+      - 1000.0
+      - 1.0
+      - 2000.0
+      - 1.0
+    - multiplication factor for AMAX to account for an increasing CO2 concentration
+    - - PPM
+      - '-'
+    CO2EFFTB:
+    - - 40.0
+      - 0.0
+      - 360.0
+      - 1.0
+      - 720.0
+      - 1.0
+      - 1000.0
+      - 1.0
+      - 2000.0
+      - 1.0
+    - multiplication factor for EFF to account for an increasing CO2 concentration
+    - - PPM
+      - '-'
+    CO2TRATB:
+    - - 40.0
+      - 0.0
+      - 360.0
+      - 1.0
+      - 720.0
+      - 0.74
+      - 1000.0
+      - 0.74
+      - 2000.0
+      - 0.74
+    - multiplication factor for maximum transpiration rate TRAMX to account for an
+      increasing CO2 concentration
+    - - PPM
+      - '-'
+  Varieties:
+    Festien:
+      AMAX_LNB: *id001
+      AMAX_REF: *id071
+      AMAX_SLP: *id002
+      CFET:
+      - 1.0
+      CO2AMAXTB: *id004
+      CO2EFFTB: *id005
+      CO2TRATB: *id006
+      CVL: *id007
+      CVO: *id008
+      CVR: *id009
+      CVS: *id010
+      DEPNR: *id011
+      DLC: *id012
+      DLO: *id013
+      DTSMTB: *id014
+      DVSEND: *id015
+      DVSI: *id016
+      DVS_N_TRANSL: *id017
+      EFFTB: *id072
+      FLTB:
+      - - 0.0
+        - 0.72
+        - 0.5
+        - 0.72
+        - 0.6
+        - 0.72
+        - 0.7
+        - 0.72
+        - 0.8
+        - 0.72
+        - 0.9
+        - 0.7
+        - 0.95
+        - 0.66
+        - 1.0
+        - 0.56
+        - 1.1
+        - 0.2
+        - 1.15
+        - 0.1
+        - 1.2
+        - 0.06
+        - 1.3
+        - 0.04
+        - 1.4
+        - 0.04
+        - 1.6
+        - 0.04
+        - 2.0
+        - 0.04
+      - fraction of total dry matter to leaves as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FOTB:
+      - - 0.0
+        - 0.0
+        - 0.5
+        - 0.01
+        - 0.6
+        - 0.03
+        - 0.7
+        - 0.06
+        - 0.8
+        - 0.11
+        - 0.9
+        - 0.22
+        - 0.95
+        - 0.3
+        - 1.0
+        - 0.39
+        - 1.1
+        - 0.57
+        - 1.15
+        - 0.66
+        - 1.2
+        - 0.74
+        - 1.3
+        - 0.85
+        - 1.4
+        - 0.9
+        - 1.6
+        - 0.95
+        - 2.0
+        - 0.96
+      - fraction of total dry matter to storage organs as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FRTB: *id020
+      FSTB:
+      - - 0.0
+        - 0.28
+        - 0.5
+        - 0.27
+        - 0.6
+        - 0.25
+        - 0.7
+        - 0.22
+        - 0.8
+        - 0.17
+        - 0.9
+        - 0.08
+        - 0.95
+        - 0.04
+        - 1.0
+        - 0.05
+        - 1.1
+        - 0.23
+        - 1.15
+        - 0.24
+        - 1.2
+        - 0.2
+        - 1.3
+        - 0.11
+        - 1.4
+        - 0.06
+        - 1.6
+        - 0.01
+        - 2.0
+        - 0.0
+      - fraction of total dry matter to stems as a function of DVS
+      - - '-'
+        - mass.mass-1
+      IAIRDU: *id022
+      IDSL: *id023
+      IOX: *id024
+      KDIFTB: *id025
+      KN: *id073
+      Metadata:
+        Contact: allard.dewit@wur.nl and Herman Berghuijs
+        Contributor: Tamara ten Den, Pytrik Reidsma, Martin van Ittersum, Frits van
+          Everts
+        Coverage:
+          Region: Europe
+        Creator: Allard de Wit
+        Date: &id079 2022-02-13
+        Description: Festien is a very late maturing variety and is only used as a
+          starch potato for the processing industry. Note that in the paper from Ten
+          Den et al. (2022) reallocation of stem and leaf biomass was applied, which
+          is not implemented in WOFOST 7.2. In practice between 0.5 to 1.0 ton of
+          total dry stem and leaf biomass may be translocated towards the tubers.
+        Format: YAML
+        Identifier: null
+        Keyword: potato; Solanum tuberosum
+        Language: EN
+        Publisher: Wageningen Environmental Research, Wageningen Plant Production
+          Systems
+        Relation: null
+        Rights: European Union Public License (EUPL)
+        Source: https://doi.org/10.1016/j.eja.2022.126510
+        Subject: WOFOST parameters for potato
+        Title: Parameter sets for the WOFOST7.2/WOFOST8.0 model for simulating potato
+        Type: Journal article
+      NCRIT_FR: *id026
+      NFIX_FR: *id027
+      NMAXLV_TB: *id028
+      NMAXRT_FR: *id029
+      NMAXSO:
+      - 0.023
+      NMAXST_FR: *id031
+      NRESIDLV: *id032
+      NRESIDRT: *id033
+      NRESIDST: *id034
+      NSLLV_TB: *id035
+      PERDL: *id036
+      Q10: *id037
+      RDI: *id038
+      RDMCR: *id039
+      RDRRTB: *id040
+      RDRSTB: *id041
+      REALLOC_DVS: *id042
+      REALLOC_EFFICIENCY: *id043
+      REALLOC_LEAF_FRACTION: *id044
+      REALLOC_LEAF_RATE: *id045
+      REALLOC_STEM_FRACTION: *id046
+      REALLOC_STEM_RATE: *id047
+      REFCO2L: *id074
+      RFSETB: *id048
+      RGRLAI:
+      - 0.015
+      - maximum relative increase in LAI
+      - - d-1
+      RGRLAI_MIN: *id050
+      RML: *id051
+      RMO: *id052
+      RMR: *id053
+      RMS: *id054
+      RNUPTAKEMAX:
+      - 2.9241784757542857
+      RRI: *id056
+      SLATB: *id075
+      SPA: *id057
+      SPAN:
+      - 32.0
+      - life span of leaves growing at 35 Celsius
+      - - d
+      SSATB: *id059
+      TBASE: *id060
+      TBASEM: *id061
+      TCNT: *id062
+      TDWI: *id063
+      TEFFMX: *id064
+      TMNFTB: *id065
+      TMPFTB: *id076
+      TSUM1:
+      - 280
+      - temperature sum from emergence to anthesis
+      - - C.d
+      TSUM2: *id077
+      TSUMEM: *id078
+      VERNBASE: *id067
+      VERNDVS: *id068
+      VERNRTB: *id069
+      VERNSAT: *id070
+    Fontane:
+      AMAX_LNB: *id001
+      AMAX_REF: *id071
+      AMAX_SLP: *id002
+      CFET:
+      - 1.09
+      CO2AMAXTB: *id004
+      CO2EFFTB: *id005
+      CO2TRATB: *id006
+      CVL: *id007
+      CVO: *id008
+      CVR: *id009
+      CVS: *id010
+      DEPNR: *id011
+      DLC: *id012
+      DLO: *id013
+      DTSMTB: *id014
+      DVSEND: *id015
+      DVSI: *id016
+      DVS_N_TRANSL: *id017
+      EFFTB: *id072
+      FLTB:
+      - - 0.0
+        - 0.71
+        - 0.6
+        - 0.71
+        - 0.7
+        - 0.71
+        - 0.8
+        - 0.71
+        - 0.9
+        - 0.69
+        - 0.95
+        - 0.64
+        - 1.0
+        - 0.54
+        - 1.05
+        - 0.37
+        - 1.1
+        - 0.2
+        - 1.15
+        - 0.1
+        - 1.2
+        - 0.05
+        - 1.3
+        - 0.03
+        - 1.4
+        - 0.03
+        - 1.6
+        - 0.03
+        - 2.0
+        - 0.03
+      - fraction of total dry matter to leaves as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FOTB:
+      - - 0.0
+        - 0.0
+        - 0.6
+        - 0.0
+        - 0.7
+        - 0.01
+        - 0.8
+        - 0.04
+        - 0.9
+        - 0.12
+        - 0.95
+        - 0.21
+        - 1.0
+        - 0.33
+        - 1.05
+        - 0.49
+        - 1.1
+        - 0.64
+        - 1.15
+        - 0.76
+        - 1.2
+        - 0.85
+        - 1.3
+        - 0.93
+        - 1.4
+        - 0.96
+        - 1.6
+        - 0.97
+        - 2.0
+        - 0.97
+      - fraction of total dry matter to storage organs as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FRTB: *id020
+      FSTB:
+      - - 0.0
+        - 0.29
+        - 0.6
+        - 0.29
+        - 0.7
+        - 0.28
+        - 0.8
+        - 0.25
+        - 0.9
+        - 0.19
+        - 0.95
+        - 0.15
+        - 1.0
+        - 0.13
+        - 1.05
+        - 0.14
+        - 1.1
+        - 0.16
+        - 1.15
+        - 0.14
+        - 1.2
+        - 0.1
+        - 1.3
+        - 0.04
+        - 1.4
+        - 0.01
+        - 1.6
+        - 0.0
+        - 2.0
+        - 0.0
+      - fraction of total dry matter to stems as a function of DVS
+      - - '-'
+        - mass.mass-1
+      IAIRDU: *id022
+      IDSL: *id023
+      IOX: *id024
+      KDIFTB: *id025
+      KN: *id073
+      Metadata:
+        Contact: allard.dewit@wur.nl and Herman Berghuijs
+        Contributor: Tamara ten Den, Pytrik Reidsma, Martin van Ittersum, Frits van
+          Everts
+        Coverage:
+          Region: Europe
+        Creator: Allard de Wit
+        Date: *id079
+        Description: Fontane is a intermediate maturing variety and is popular as
+          a ware potato for both processing and consumption. It is currently growth
+          in most of Europe but also in other places across the World. Note that in
+          the paper from Ten Den et al. (2022) reallocation of stem and leaf biomass
+          was applied, which is not implemented in WOFOST 7.2. In practice between
+          0.5 to 1.0 ton of total dry stem and leaf biomass may be translocated towards
+          the tubers.
+        Format: YAML
+        Identifier: null
+        Keyword: potato; Solanum tuberosum
+        Language: EN
+        Publisher: Wageningen Environmental Research, Wageningen Plant Production
+          Systems
+        Relation: null
+        Rights: European Union Public License (EUPL)
+        Source: https://doi.org/10.1016/j.eja.2022.126510
+        Subject: WOFOST parameters for potato
+        Title: Parameter sets for the WOFOST7.2/WOFOST8.0 model for simulating potato
+        Type: Journal article
+      NCRIT_FR: *id026
+      NFIX_FR: *id027
+      NMAXLV_TB: *id028
+      NMAXRT_FR: *id029
+      NMAXSO:
+      - 0.023
+      NMAXST_FR: *id031
+      NRESIDLV: *id032
+      NRESIDRT: *id033
+      NRESIDST: *id034
+      NSLLV_TB: *id035
+      PERDL: *id036
+      Q10: *id037
+      RDI: *id038
+      RDMCR: *id039
+      RDRRTB: *id040
+      RDRSTB: *id041
+      REALLOC_DVS: *id042
+      REALLOC_EFFICIENCY: *id043
+      REALLOC_LEAF_FRACTION: *id044
+      REALLOC_LEAF_RATE: *id045
+      REALLOC_STEM_FRACTION: *id046
+      REALLOC_STEM_RATE: *id047
+      REFCO2L: *id074
+      RFSETB: *id048
+      RGRLAI:
+      - 0.018
+      - maximum relative increase in LAI
+      - - d-1
+      RGRLAI_MIN: *id050
+      RML: *id051
+      RMO: *id052
+      RMR: *id053
+      RMS: *id054
+      RNUPTAKEMAX:
+      - 2.9241784757542857
+      RRI: *id056
+      SLATB: *id075
+      SPA: *id057
+      SPAN:
+      - 32.0
+      - life span of leaves growing at 35 Celsius
+      - - d
+      SSATB: *id059
+      TBASE: *id060
+      TBASEM: *id061
+      TCNT: *id062
+      TDWI: *id063
+      TEFFMX: *id064
+      TMNFTB: *id065
+      TMPFTB: *id076
+      TSUM1:
+      - 222
+      - temperature sum from emergence to anthesis
+      - - C.d
+      TSUM2: *id077
+      TSUMEM: *id078
+      VERNBASE: *id067
+      VERNDVS: *id068
+      VERNRTB: *id069
+      VERNSAT: *id070
+    Innovator:
+      AMAX_LNB: *id001
+      AMAX_REF: *id071
+      AMAX_SLP: *id002
+      CFET:
+      - 1.0
+      CO2AMAXTB: *id004
+      CO2EFFTB: *id005
+      CO2TRATB: *id006
+      CVL: *id007
+      CVO: *id008
+      CVR: *id009
+      CVS: *id010
+      DEPNR: *id011
+      DLC: *id012
+      DLO: *id013
+      DTSMTB: *id014
+      DVSEND: *id015
+      DVSI: *id016
+      DVS_N_TRANSL: *id017
+      EFFTB: *id072
+      FLTB:
+      - - 0.0
+        - 0.74
+        - 0.5
+        - 0.74
+        - 0.6
+        - 0.74
+        - 0.7
+        - 0.74
+        - 0.8
+        - 0.74
+        - 0.9
+        - 0.71
+        - 0.95
+        - 0.67
+        - 1.0
+        - 0.56
+        - 1.1
+        - 0.18
+        - 1.15
+        - 0.07
+        - 1.2
+        - 0.03
+        - 1.3
+        - 0.0
+        - 1.4
+        - 0.0
+        - 1.5
+        - 0.0
+        - 2.0
+        - 0.0
+      - fraction of total dry matter to leaves as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FOTB:
+      - - 0.0
+        - 0.0
+        - 0.5
+        - 0.0
+        - 0.6
+        - 0.01
+        - 0.7
+        - 0.03
+        - 0.8
+        - 0.08
+        - 0.9
+        - 0.18
+        - 0.95
+        - 0.27
+        - 1.0
+        - 0.38
+        - 1.1
+        - 0.62
+        - 1.15
+        - 0.73
+        - 1.2
+        - 0.82
+        - 1.3
+        - 0.92
+        - 1.4
+        - 0.97
+        - 1.5
+        - 0.99
+        - 2.0
+        - 1.0
+      - fraction of total dry matter to storage organs as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FRTB: *id020
+      FSTB:
+      - - 0.0
+        - 0.26
+        - 0.5
+        - 0.26
+        - 0.6
+        - 0.25
+        - 0.7
+        - 0.23
+        - 0.8
+        - 0.18
+        - 0.9
+        - 0.11
+        - 0.95
+        - 0.06
+        - 1.0
+        - 0.06
+        - 1.1
+        - 0.2
+        - 1.15
+        - 0.2
+        - 1.2
+        - 0.15
+        - 1.3
+        - 0.08
+        - 1.4
+        - 0.03
+        - 1.5
+        - 0.01
+        - 2.0
+        - 0.0
+      - fraction of total dry matter to stems as a function of DVS
+      - - '-'
+        - mass.mass-1
+      IAIRDU: *id022
+      IDSL: *id023
+      IOX: *id024
+      KDIFTB: *id025
+      KN: *id073
+      Metadata:
+        Contact: allard.dewit@wur.nl and Herman Berghuijs
+        Contributor: Tamara ten Den, Pytrik Reidsma, Martin van Ittersum, Frits van
+          Everts
+        Coverage:
+          Region: Europe and North America
+        Creator: Allard de Wit
+        Date: *id079
+        Description: Innovator is a relatively early maturing variety that is popular
+          due to its frying and baking characteristics. It is currently growth in
+          most of Europe and is becoming popular in North America as well. Note that
+          in the paper from Ten Den et al. (2022) reallocation of stem and leaf biomass
+          was applied, which is not implemented in WOFOST 7.2. In practice between
+          0.5 to 1.0 ton of total dry stem and leaf biomass may be translocated towards
+          the tubers.
+        Format: YAML
+        Identifier: null
+        Keyword: potato; Solanum tuberosum
+        Language: EN
+        Publisher: Wageningen Environmental Research, Wageningen Plant Production
+          Systems
+        Relation: null
+        Rights: European Union Public License (EUPL)
+        Source: https://doi.org/10.1016/j.eja.2022.126510
+        Subject: WOFOST parameters for potato
+        Title: Parameter sets for the WOFOST7.2/WOFOST8.0 model for simulating potato
+        Type: Journal article
+      NCRIT_FR: *id026
+      NFIX_FR: *id027
+      NMAXLV_TB: *id028
+      NMAXRT_FR: *id029
+      NMAXSO:
+      - 0.023
+      NMAXST_FR: *id031
+      NRESIDLV: *id032
+      NRESIDRT: *id033
+      NRESIDST: *id034
+      NSLLV_TB: *id035
+      PERDL: *id036
+      Q10: *id037
+      RDI: *id038
+      RDMCR: *id039
+      RDRRTB: *id040
+      RDRSTB: *id041
+      REALLOC_DVS: *id042
+      REALLOC_EFFICIENCY: *id043
+      REALLOC_LEAF_FRACTION: *id044
+      REALLOC_LEAF_RATE: *id045
+      REALLOC_STEM_FRACTION: *id046
+      REALLOC_STEM_RATE: *id047
+      REFCO2L: *id074
+      RFSETB: *id048
+      RGRLAI:
+      - 0.017
+      - maximum relative increase in LAI
+      - - d-1
+      RGRLAI_MIN: *id050
+      RML: *id051
+      RMO: *id052
+      RMR: *id053
+      RMS: *id054
+      RNUPTAKEMAX:
+      - 2.9241784757542857
+      RRI: *id056
+      SLATB: *id075
+      SPA: *id057
+      SPAN:
+      - 35.0
+      - life span of leaves growing at 35 Celsius
+      - - d
+      SSATB: *id059
+      TBASE: *id060
+      TBASEM: *id061
+      TCNT: *id062
+      TDWI: *id063
+      TEFFMX: *id064
+      TMNFTB: *id065
+      TMPFTB: *id076
+      TSUM1:
+      - 187
+      - temperature sum from emergence to anthesis
+      - - C.d
+      TSUM2: *id077
+      TSUMEM: *id078
+      VERNBASE: *id067
+      VERNDVS: *id068
+      VERNRTB: *id069
+      VERNSAT: *id070
+    Markies:
+      AMAX_LNB: *id001
+      AMAX_REF: *id071
+      AMAX_SLP: *id002
+      CFET:
+      - 1.0
+      CO2AMAXTB: *id004
+      CO2EFFTB: *id005
+      CO2TRATB: *id006
+      CVL: *id007
+      CVO: *id008
+      CVR: *id009
+      CVS: *id010
+      DEPNR: *id011
+      DLC: *id012
+      DLO: *id013
+      DTSMTB: *id014
+      DVSEND: *id015
+      DVSI: *id016
+      DVS_N_TRANSL: *id017
+      EFFTB: *id072
+      FLTB:
+      - - 0.0
+        - 0.7
+        - 0.2
+        - 0.7
+        - 0.4
+        - 0.7
+        - 0.6
+        - 0.7
+        - 0.8
+        - 0.7
+        - 0.9
+        - 0.68
+        - 0.95
+        - 0.63
+        - 1.0
+        - 0.54
+        - 1.1
+        - 0.19
+        - 1.15
+        - 0.09
+        - 1.2
+        - 0.05
+        - 1.3
+        - 0.03
+        - 1.5
+        - 0.03
+        - 1.7
+        - 0.03
+        - 2.0
+        - 0.03
+      - fraction of total dry matter to leaves as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FOTB:
+      - - 0.0
+        - 0.01
+        - 0.2
+        - 0.01
+        - 0.4
+        - 0.04
+        - 0.6
+        - 0.09
+        - 0.8
+        - 0.22
+        - 0.9
+        - 0.31
+        - 0.95
+        - 0.37
+        - 1.0
+        - 0.42
+        - 1.1
+        - 0.55
+        - 1.15
+        - 0.6
+        - 1.2
+        - 0.66
+        - 1.3
+        - 0.75
+        - 1.5
+        - 0.88
+        - 1.7
+        - 0.93
+        - 2.0
+        - 0.96
+      - fraction of total dry matter to storage organs as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FRTB: *id020
+      FSTB:
+      - - 0.0
+        - 0.29
+        - 0.2
+        - 0.29
+        - 0.4
+        - 0.26
+        - 0.6
+        - 0.21
+        - 0.8
+        - 0.08
+        - 0.9
+        - 0.01
+        - 0.95
+        - 0.0
+        - 1.0
+        - 0.04
+        - 1.1
+        - 0.26
+        - 1.15
+        - 0.31
+        - 1.2
+        - 0.29
+        - 1.3
+        - 0.22
+        - 1.5
+        - 0.09
+        - 1.7
+        - 0.04
+        - 2.0
+        - 0.01
+      - fraction of total dry matter to stems as a function of DVS
+      - - '-'
+        - mass.mass-1
+      IAIRDU: *id022
+      IDSL: *id023
+      IOX: *id024
+      KDIFTB: *id025
+      KN: *id073
+      Metadata:
+        Contact: allard.dewit@wur.nl and Herman Berghuijs
+        Contributor: Tamara ten Den, Pytrik Reidsma, Martin van Ittersum, Frits van
+          Everts
+        Coverage:
+          Region: Europe
+        Creator: Allard de Wit
+        Date: *id079
+        Description: Markies is a late maturing variety and is popular as a ware potato
+          for both processing and consumption. It is currently growth in most of Europe
+          but also in other places across the World. Note that in the paper from Ten
+          Den et al. (2022) reallocation of stem and leaf biomass was applied, which
+          is not implemented in WOFOST 7.2. In practice between 0.5 to 1.0 ton of
+          total dry stem and leaf biomass may be translocated towards the tubers.
+        Format: YAML
+        Identifier: null
+        Keyword: potato; Solanum tuberosum
+        Language: EN
+        Publisher: Wageningen Environmental Research, Wageningen Plant Production
+          Systems
+        Relation: null
+        Rights: European Union Public License (EUPL)
+        Source: https://doi.org/10.1016/j.eja.2022.126510
+        Subject: WOFOST parameters for potato
+        Title: Parameter sets for the WOFOST7.2/WOFOST8.0 model for simulating potato
+        Type: Journal article
+      NCRIT_FR: *id026
+      NFIX_FR: *id027
+      NMAXLV_TB: *id028
+      NMAXRT_FR: *id029
+      NMAXSO:
+      - 0.023
+      NMAXST_FR: *id031
+      NRESIDLV: *id032
+      NRESIDRT: *id033
+      NRESIDST: *id034
+      NSLLV_TB: *id035
+      PERDL: *id036
+      Q10: *id037
+      RDI: *id038
+      RDMCR: *id039
+      RDRRTB: *id040
+      RDRSTB: *id041
+      REALLOC_DVS: *id042
+      REALLOC_EFFICIENCY: *id043
+      REALLOC_LEAF_FRACTION: *id044
+      REALLOC_LEAF_RATE: *id045
+      REALLOC_STEM_FRACTION: *id046
+      REALLOC_STEM_RATE: *id047
+      REFCO2L: *id074
+      RFSETB: *id048
+      RGRLAI:
+      - 0.013
+      - maximum relative increase in LAI
+      - - d-1
+      RGRLAI_MIN: *id050
+      RML: *id051
+      RMO: *id052
+      RMR: *id053
+      RMS: *id054
+      RNUPTAKEMAX:
+      - 2.9241784757542857
+      RRI: *id056
+      SLATB: *id075
+      SPA: *id057
+      SPAN:
+      - 37.0
+      - life span of leaves growing at 35 Celsius
+      - - d
+      SSATB: *id059
+      TBASE: *id060
+      TBASEM: *id061
+      TCNT: *id062
+      TDWI: *id063
+      TEFFMX: *id064
+      TMNFTB: *id065
+      TMPFTB: *id076
+      TSUM1:
+      - 257
+      - temperature sum from emergence to anthesis
+      - - C.d
+      TSUM2: *id077
+      TSUMEM: *id078
+      VERNBASE: *id067
+      VERNDVS: *id068
+      VERNRTB: *id069
+      VERNSAT: *id070
+    Potato_701:
+      AMAX_LNB: *id001
+      AMAX_REF: *id080
+      AMAX_SLP: *id002
+      CFET: *id003
+      CO2AMAXTB: *id004
+      CO2EFFTB: *id005
+      CO2TRATB: *id006
+      CVL: *id007
+      CVO: *id008
+      CVR: *id009
+      CVS: *id010
+      DEPNR: *id011
+      DLC: *id012
+      DLO: *id013
+      DTSMTB: *id014
+      DVSEND: *id015
+      DVSI: *id016
+      DVS_N_TRANSL: *id017
+      EFFTB: *id081
+      FLTB: *id018
+      FOTB: *id019
+      FRTB: *id020
+      FSTB: *id021
+      IAIRDU: *id022
+      IDSL: *id023
+      IOX: *id024
+      KDIFTB: *id025
+      KN: *id082
+      Metadata:
+        Contact: allard.dewit@wur.nl and Herman Berghuijs
+        Contributor: E.R. Boons-Prins, G.H.J. de Koning, CA. van Diepen, F.W.T. Penning
+          de Vries
+        Coverage:
+          Region: NW-Europe
+        Creator: Allard de Wit
+        Date: 1992-01-01
+        Description: The Potato 701 variety was calibrated for regions in northern
+          Europe in the framework of the MARS crop yield monitoring system. This includes
+          Germany, France, The Netherlands, Belgium, Luxembourg, United Kingdom, Ireland,
+          Denmark. Sowing date 15 April except United Kingdom with sowing date 25
+          April.
+        Format: YAML
+        Identifier: null
+        Keyword: potato; Solanum tuberosum
+        Language: EN
+        Publisher: Wageningen Environmental Research, Wageningen Plant Production
+          Systems
+        Relation: null
+        Rights: European Union Public License (EUPL)
+        Source: https://edepot.wur.nl/308997
+        Subject: WOFOST parameters for potato
+        Title: Parameter sets for the WOFOST7.2/WOFOST8.0 model for simulating potato
+        Type: Report
+      NCRIT_FR: *id026
+      NFIX_FR: *id027
+      NMAXLV_TB: *id028
+      NMAXRT_FR: *id029
+      NMAXSO: *id030
+      NMAXST_FR: *id031
+      NRESIDLV: *id032
+      NRESIDRT: *id033
+      NRESIDST: *id034
+      NSLLV_TB: *id035
+      PERDL: *id036
+      Q10: *id037
+      RDI: *id038
+      RDMCR: *id039
+      RDRRTB: *id040
+      RDRSTB: *id041
+      REALLOC_DVS: *id042
+      REALLOC_EFFICIENCY: *id043
+      REALLOC_LEAF_FRACTION: *id044
+      REALLOC_LEAF_RATE: *id045
+      REALLOC_STEM_FRACTION: *id046
+      REALLOC_STEM_RATE: *id047
+      REFCO2L: *id083
+      RFSETB: *id048
+      RGRLAI: *id049
+      RGRLAI_MIN: *id050
+      RML: *id051
+      RMO: *id052
+      RMR: *id053
+      RMS: *id054
+      RNUPTAKEMAX: *id055
+      RRI: *id056
+      SLATB: *id084
+      SPA: *id057
+      SPAN: *id058
+      SSATB: *id059
+      TBASE: *id060
+      TBASEM: *id061
+      TCNT: *id062
+      TDWI: *id063
+      TEFFMX: *id064
+      TMNFTB: *id065
+      TMPFTB: *id085
+      TSUM1:
+      - 150
+      - temperature sum from emergence to anthesis
+      - - C.d
+      TSUM2:
+      - 1550
+      - temperature sum from anthesis to maturity
+      - - C.d
+      TSUMEM: *id086
+      VERNBASE: *id067
+      VERNDVS: *id068
+      VERNRTB: *id069
+      VERNSAT: *id070
+    Potato_702:
+      AMAX_LNB: *id001
+      AMAX_REF: *id080
+      AMAX_SLP: *id002
+      CFET: *id003
+      CO2AMAXTB: *id004
+      CO2EFFTB: *id005
+      CO2TRATB: *id006
+      CVL: *id007
+      CVO: *id008
+      CVR: *id009
+      CVS: *id010
+      DEPNR: *id011
+      DLC: *id012
+      DLO: *id013
+      DTSMTB: *id014
+      DVSEND: *id015
+      DVSI: *id016
+      DVS_N_TRANSL: *id017
+      EFFTB: *id081
+      FLTB: *id018
+      FOTB: *id019
+      FRTB: *id020
+      FSTB: *id021
+      IAIRDU: *id022
+      IDSL: *id023
+      IOX: *id024
+      KDIFTB: *id025
+      KN: *id082
+      Metadata:
+        Contact: allard.dewit@wur.nl and Herman Berghuijs
+        Contributor: E.R. Boons-Prins, G.H.J. de Koning, CA. van Diepen, F.W.T. Penning
+          de Vries
+        Coverage:
+          Region: Southern France
+        Creator: Allard de Wit
+        Date: 1992-01-01
+        Description: The Potato 702 variety was calibrated for southern France with
+          sowing dates around 15 April.
+        Format: YAML
+        Identifier: null
+        Keyword: potato; Solanum tuberosum
+        Language: EN
+        Publisher: Wageningen Environmental Research, Wageningen Plant Production
+          Systems
+        Relation: null
+        Rights: European Union Public License (EUPL)
+        Source: https://edepot.wur.nl/308997
+        Subject: WOFOST parameters for potato
+        Title: Parameter sets for the WOFOST7.2/WOFOST8.0 model for simulating potato
+        Type: Report
+      NCRIT_FR: *id026
+      NFIX_FR: *id027
+      NMAXLV_TB: *id028
+      NMAXRT_FR: *id029
+      NMAXSO: *id030
+      NMAXST_FR: *id031
+      NRESIDLV: *id032
+      NRESIDRT: *id033
+      NRESIDST: *id034
+      NSLLV_TB: *id035
+      PERDL: *id036
+      Q10: *id037
+      RDI: *id038
+      RDMCR: *id039
+      RDRRTB: *id040
+      RDRSTB: *id041
+      REALLOC_DVS: *id042
+      REALLOC_EFFICIENCY: *id043
+      REALLOC_LEAF_FRACTION: *id044
+      REALLOC_LEAF_RATE: *id045
+      REALLOC_STEM_FRACTION: *id046
+      REALLOC_STEM_RATE: *id047
+      REFCO2L: *id083
+      RFSETB: *id048
+      RGRLAI: *id049
+      RGRLAI_MIN: *id050
+      RML: *id051
+      RMO: *id052
+      RMR: *id053
+      RMS: *id054
+      RNUPTAKEMAX: *id055
+      RRI: *id056
+      SLATB: *id084
+      SPA: *id057
+      SPAN: *id058
+      SSATB: *id059
+      TBASE: *id060
+      TBASEM: *id061
+      TCNT: *id062
+      TDWI: *id063
+      TEFFMX: *id064
+      TMNFTB: *id065
+      TMPFTB: *id085
+      TSUM1:
+      - 150
+      - temperature sum from emergence to anthesis
+      - - C.d
+      TSUM2:
+      - 1675
+      - temperature sum from anthesis to maturity
+      - - C.d
+      TSUMEM: *id086
+      VERNBASE: *id067
+      VERNDVS: *id068
+      VERNRTB: *id069
+      VERNSAT: *id070
+    Potato_703:
+      AMAX_LNB: *id001
+      AMAX_REF: *id080
+      AMAX_SLP: *id002
+      CFET: *id003
+      CO2AMAXTB: *id004
+      CO2EFFTB: *id005
+      CO2TRATB: *id006
+      CVL: *id007
+      CVO: *id008
+      CVR: *id009
+      CVS: *id010
+      DEPNR: *id011
+      DLC: *id012
+      DLO: *id013
+      DTSMTB: *id014
+      DVSEND: *id015
+      DVSI: *id016
+      DVS_N_TRANSL: *id017
+      EFFTB: *id081
+      FLTB: *id018
+      FOTB: *id019
+      FRTB: *id020
+      FSTB: *id021
+      IAIRDU: *id022
+      IDSL: *id023
+      IOX: *id024
+      KDIFTB: *id025
+      KN: *id082
+      Metadata:
+        Contact: allard.dewit@wur.nl and Herman Berghuijs
+        Contributor: E.R. Boons-Prins, G.H.J. de Koning, CA. van Diepen, F.W.T. Penning
+          de Vries
+        Coverage:
+          Region: Central and N-Italy
+        Creator: Allard de Wit
+        Date: 1992-01-01
+        Description: The Potato 703 variety was calibrated for Central and N-Italy
+          with sowing dates around 15 April.
+        Format: YAML
+        Identifier: null
+        Keyword: potato; Solanum tuberosum
+        Language: EN
+        Publisher: Wageningen Environmental Research, Wageningen Plant Production
+          Systems
+        Relation: null
+        Rights: European Union Public License (EUPL)
+        Source: https://edepot.wur.nl/308997
+        Subject: WOFOST parameters for potato
+        Title: Parameter sets for the WOFOST7.2/WOFOST8.0 model for simulating potato
+        Type: Report
+      NCRIT_FR: *id026
+      NFIX_FR: *id027
+      NMAXLV_TB: *id028
+      NMAXRT_FR: *id029
+      NMAXSO: *id030
+      NMAXST_FR: *id031
+      NRESIDLV: *id032
+      NRESIDRT: *id033
+      NRESIDST: *id034
+      NSLLV_TB: *id035
+      PERDL: *id036
+      Q10: *id037
+      RDI: *id038
+      RDMCR: *id039
+      RDRRTB: *id040
+      RDRSTB: *id041
+      REALLOC_DVS: *id042
+      REALLOC_EFFICIENCY: *id043
+      REALLOC_LEAF_FRACTION: *id044
+      REALLOC_LEAF_RATE: *id045
+      REALLOC_STEM_FRACTION: *id046
+      REALLOC_STEM_RATE: *id047
+      REFCO2L: *id083
+      RFSETB: *id048
+      RGRLAI: *id049
+      RGRLAI_MIN: *id050
+      RML: *id051
+      RMO: *id052
+      RMR: *id053
+      RMS: *id054
+      RNUPTAKEMAX: *id055
+      RRI: *id056
+      SLATB: *id084
+      SPA: *id057
+      SPAN:
+      - 40.0
+      - life span of leaves growing at 35 Celsius
+      - - d
+      SSATB: *id059
+      TBASE: *id060
+      TBASEM: *id061
+      TCNT: *id062
+      TDWI: *id063
+      TEFFMX: *id064
+      TMNFTB: *id065
+      TMPFTB: *id085
+      TSUM1:
+      - 150
+      - temperature sum from emergence to anthesis
+      - - C.d
+      TSUM2:
+      - 1800
+      - temperature sum from anthesis to maturity
+      - - C.d
+      TSUMEM: *id086
+      VERNBASE: *id067
+      VERNDVS: *id068
+      VERNRTB: *id069
+      VERNSAT: *id070
+    Potato_704:
+      AMAX_LNB: *id001
+      AMAX_REF: *id080
+      AMAX_SLP: *id002
+      CFET: *id003
+      CO2AMAXTB: *id004
+      CO2EFFTB: *id005
+      CO2TRATB: *id006
+      CVL: *id007
+      CVO: *id008
+      CVR: *id009
+      CVS: *id010
+      DEPNR: *id011
+      DLC: *id012
+      DLO: *id013
+      DTSMTB: *id014
+      DVSEND: *id015
+      DVSI: *id016
+      DVS_N_TRANSL: *id017
+      EFFTB: *id081
+      FLTB: *id018
+      FOTB: *id019
+      FRTB: *id020
+      FSTB: *id021
+      IAIRDU: *id022
+      IDSL: *id023
+      IOX: *id024
+      KDIFTB: *id025
+      KN: *id082
+      Metadata:
+        Contact: allard.dewit@wur.nl and Herman Berghuijs
+        Contributor: E.R. Boons-Prins, G.H.J. de Koning, CA. van Diepen, F.W.T. Penning
+          de Vries
+        Coverage:
+          Region: Central and N-Italy
+        Creator: Allard de Wit
+        Date: 1992-01-01
+        Description: The Potato 704 variety was calibrated for Southern Italy, Greece,
+          Spain and Portugal with sowing dates ranging from 6 March (Greece), 15 April
+          (Italy) and 25 April (Spain, Portugal).
+        Format: YAML
+        Identifier: null
+        Keyword: potato; Solanum tuberosum
+        Language: EN
+        Publisher: Wageningen Environmental Research, Wageningen Plant Production
+          Systems
+        Relation: null
+        Rights: European Union Public License (EUPL)
+        Source: https://edepot.wur.nl/308997
+        Subject: WOFOST parameters for potato
+        Title: Parameter sets for the WOFOST7.2/WOFOST8.0 model for simulating potato
+        Type: Report
+      NCRIT_FR: *id026
+      NFIX_FR: *id027
+      NMAXLV_TB: *id028
+      NMAXRT_FR: *id029
+      NMAXSO: *id030
+      NMAXST_FR: *id031
+      NRESIDLV: *id032
+      NRESIDRT: *id033
+      NRESIDST: *id034
+      NSLLV_TB: *id035
+      PERDL: *id036
+      Q10: *id037
+      RDI: *id038
+      RDMCR: *id039
+      RDRRTB: *id040
+      RDRSTB: *id041
+      REALLOC_DVS: *id042
+      REALLOC_EFFICIENCY: *id043
+      REALLOC_LEAF_FRACTION: *id044
+      REALLOC_LEAF_RATE: *id045
+      REALLOC_STEM_FRACTION: *id046
+      REALLOC_STEM_RATE: *id047
+      REFCO2L: *id083
+      RFSETB: *id048
+      RGRLAI: *id049
+      RGRLAI_MIN: *id050
+      RML: *id051
+      RMO: *id052
+      RMR: *id053
+      RMS: *id054
+      RNUPTAKEMAX: *id055
+      RRI: *id056
+      SLATB: *id084
+      SPA: *id057
+      SPAN:
+      - 40.0
+      - life span of leaves growing at 35 Celsius
+      - - d
+      SSATB: *id059
+      TBASE: *id060
+      TBASEM: *id061
+      TCNT: *id062
+      TDWI: *id063
+      TEFFMX: *id064
+      TMNFTB: *id065
+      TMPFTB: *id085
+      TSUM1:
+      - 200
+      - temperature sum from emergence to anthesis
+      - - C.d
+      TSUM2:
+      - 1800
+      - temperature sum from anthesis to maturity
+      - - C.d
+      TSUMEM: *id086
+      VERNBASE: *id067
+      VERNDVS: *id068
+      VERNRTB: *id069
+      VERNSAT: *id070
+    Premiere:
+      AMAX_LNB: *id001
+      AMAX_REF: *id071
+      AMAX_SLP: *id002
+      CFET:
+      - 1.23
+      CO2AMAXTB: *id004
+      CO2EFFTB: *id005
+      CO2TRATB: *id006
+      CVL: *id007
+      CVO: *id008
+      CVR: *id009
+      CVS: *id010
+      DEPNR: *id011
+      DLC: *id012
+      DLO: *id013
+      DTSMTB: *id014
+      DVSEND: *id015
+      DVSI: *id016
+      DVS_N_TRANSL: *id017
+      EFFTB: *id072
+      FLTB:
+      - - 0.0
+        - 0.83
+        - 0.7
+        - 0.83
+        - 0.8
+        - 0.83
+        - 0.85
+        - 0.82
+        - 0.9
+        - 0.8
+        - 0.95
+        - 0.75
+        - 1.0
+        - 0.62
+        - 1.05
+        - 0.42
+        - 1.1
+        - 0.21
+        - 1.15
+        - 0.08
+        - 1.2
+        - 0.03
+        - 1.25
+        - 0.01
+        - 1.3
+        - 0.0
+        - 1.4
+        - 0.0
+        - 2.0
+        - 0.0
+      - fraction of total dry matter to leaves as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FOTB:
+      - - 0.0
+        - 0.0
+        - 0.7
+        - 0.0
+        - 0.8
+        - 0.02
+        - 0.85
+        - 0.04
+        - 0.9
+        - 0.08
+        - 0.95
+        - 0.17
+        - 1.0
+        - 0.31
+        - 1.05
+        - 0.5
+        - 1.1
+        - 0.69
+        - 1.15
+        - 0.83
+        - 1.2
+        - 0.92
+        - 1.25
+        - 0.96
+        - 1.3
+        - 0.98
+        - 1.4
+        - 1.0
+        - 2.0
+        - 1.0
+      - fraction of total dry matter to storage organs as a function of DVS
+      - - '-'
+        - mass.mass-1
+      FRTB: *id020
+      FSTB:
+      - - 0.0
+        - 0.17
+        - 0.7
+        - 0.17
+        - 0.8
+        - 0.15
+        - 0.85
+        - 0.14
+        - 0.9
+        - 0.12
+        - 0.95
+        - 0.08
+        - 1.0
+        - 0.07
+        - 1.05
+        - 0.08
+        - 1.1
+        - 0.1
+        - 1.15
+        - 0.09
+        - 1.2
+        - 0.05
+        - 1.25
+        - 0.03
+        - 1.3
+        - 0.02
+        - 1.4
+        - 0.0
+        - 2.0
+        - 0.0
+      - fraction of total dry matter to stems as a function of DVS
+      - - '-'
+        - mass.mass-1
+      IAIRDU: *id022
+      IDSL: *id023
+      IOX: *id024
+      KDIFTB: *id025
+      KN: *id073
+      Metadata:
+        Contact: allard.dewit@wur.nl and Herman Berghuijs
+        Contributor: Tamara ten Den, Pytrik Reidsma, Martin van Ittersum, Frits van
+          Everts
+        Coverage:
+          Region: Europe
+        Creator: Allard de Wit
+        Date: *id079
+        Description: Premiere is a very early maturing variety and is popular as a
+          potato for processing into fries. It is currently growth in most of Europe
+          but also in other places across the World. Note that in the paper from Ten
+          Den et al. (2022) reallocation of stem and leaf biomass was applied, which
+          is not implemented in WOFOST 7.2. In practice between 0.5 to 1.0 ton of
+          total dry stem and leaf biomass may be translocated towards the tubers.
+        Format: YAML
+        Identifier: null
+        Keyword: potato; Solanum tuberosum
+        Language: EN
+        Publisher: Wageningen Environmental Research, Wageningen Plant Production
+          Systems
+        Relation: null
+        Rights: European Union Public License (EUPL)
+        Source: https://doi.org/10.1016/j.eja.2022.126510
+        Subject: WOFOST parameters for potato
+        Title: Parameter sets for the WOFOST7.2/WOFOST8.0 model for simulating potato
+        Type: Journal article
+      NCRIT_FR: *id026
+      NFIX_FR: *id027
+      NMAXLV_TB: *id028
+      NMAXRT_FR: *id029
+      NMAXSO:
+      - 0.023
+      NMAXST_FR: *id031
+      NRESIDLV: *id032
+      NRESIDRT: *id033
+      NRESIDST: *id034
+      NSLLV_TB: *id035
+      PERDL: *id036
+      Q10: *id037
+      RDI: *id038
+      RDMCR: *id039
+      RDRRTB: *id040
+      RDRSTB: *id041
+      REALLOC_DVS: *id042
+      REALLOC_EFFICIENCY: *id043
+      REALLOC_LEAF_FRACTION: *id044
+      REALLOC_LEAF_RATE: *id045
+      REALLOC_STEM_FRACTION: *id046
+      REALLOC_STEM_RATE: *id047
+      REFCO2L: *id074
+      RFSETB: *id048
+      RGRLAI:
+      - 0.019
+      - maximum relative increase in LAI
+      - - d-1
+      RGRLAI_MIN: *id050
+      RML: *id051
+      RMO: *id052
+      RMR: *id053
+      RMS: *id054
+      RNUPTAKEMAX:
+      - 2.9241784757542857
+      RRI: *id056
+      SLATB: *id075
+      SPA: *id057
+      SPAN:
+      - 35.0
+      - life span of leaves growing at 35 Celsius
+      - - d
+      SSATB: *id059
+      TBASE: *id060
+      TBASEM: *id061
+      TCNT: *id062
+      TDWI: *id063
+      TEFFMX: *id064
+      TMNFTB: *id065
+      TMPFTB: *id076
+      TSUM1:
+      - 164
+      - temperature sum from emergence to anthesis
+      - - C.d
+      TSUM2: *id077
+      TSUMEM: *id078
+      VERNBASE: *id067
+      VERNDVS: *id068
+      VERNRTB: *id069
+      VERNSAT: *id070
+Metadata:
+  Contact: allard.dewit@wur.nl and Herman Berghuijs
+  Coverage:
+    Region: Europe, Netherlands
+  Creator: Allard de Wit
+  Date: *id079
+  Description: This file provides parameters for several potato varieties based to
+    two ecotypes. The ecotype 'potato' is based on the original calibrations for potato
+    mainly using cultivar 'Bintje'. The second ecotype 'potato_nl' is based on new
+    experimental trials over the period 2019-2021 with several modern cultivars carried
+    out at two locations in the Netherlands.
+  Format: YAML
+  Identifier: null
+  Keyword: potato; Solanum tuberosum
+  Language: EN
+  Publisher: Wageningen Environmental Research, Wageningen Plant Production Systems
+  Relation: null
+  Rights: European Union Public License (EUPL)
+  Subject: WOFOST parameters for potato
+  Title: Parameter sets for the WOFOST7.2/WOFOST8.0 model for simulating potato
+Version: 1.0.0

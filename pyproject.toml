@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffwofost-hybrid-potato"
+version = "0.1.0"
+description = "Nitrogen-sensitive leaf allocation for the Ten Den potato trials, learned inside diffWOFOST."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Michiel Kallenberg", email = "michiel.kallenberg@wur.nl"},
+]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "pyyaml",
+    "openpyxl",
+    "torch",
+    "pcse>=6.1",
+    "diffwofost @ git+https://github.com/WUR-AI/diffWOFOST.git@pcse-6.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["hybrid_potato*"]

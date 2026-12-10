@@ -1,0 +1,1 @@
+This folder will contain the means of the observations per treatment.

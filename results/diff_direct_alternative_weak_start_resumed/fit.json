@@ -1,0 +1,21 @@
+{
+  "training_year": 2019,
+  "test_year": 2020,
+  "background": "alternative",
+  "evaluations": 5,
+  "optimizer_message": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+  "best_weights": [
+    0.747961582662309,
+    1.327761087503884,
+    1.3756942955500229,
+    -0.21447835631457068,
+    -0.802703621051096,
+    -0.12299158834023982,
+    0.35709492676780197,
+    1.0341966793371755,
+    1.203976693488608
+  ],
+  "training_objective": 0.3233333086425648,
+  "runtime_seconds": 150.6258397599995,
+  "resumed_from": "output/tenden-author-inputs/leaf-allocation-case-study/diff_direct_alternative_weak_start/training_checkpoint.json"
+}
