@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import tempfile
 from time import perf_counter
+from typing import cast
 from unittest.mock import patch
 
 import numpy as np
@@ -15,7 +16,7 @@ from scipy.optimize import minimize
 import torch
 from torch.nn.utils import parameters_to_vector, vector_to_parameters
 
-from .allocation import LeafAllocation, LeafAllocationMLP
+from .allocation import AnchoredLeafAllocationMLP, LeafAllocation, LeafAllocationMLP
 from .paths import RESULTS as HERE
 from .probe import setup_backend, trial
 from .residuals import CanopyResiduals
@@ -43,7 +44,7 @@ def group_predictions(design, model=None, *, phase):
         output = BACKEND(keys[0], gate, batch=batch, tuber_target=TUBER_TARGET,
                          until=cutoff, canopy_only=not with_stock)
     for k, name in enumerate(names):
-        rows = [None] * len(frame)
+        rows: list[torch.Tensor | None] = [None] * len(frame)
         for j, key in enumerate(keys):
             slot = k * len(keys) + j
             for index in design.index[key]:
@@ -55,7 +56,7 @@ def group_predictions(design, model=None, *, phase):
                                                zip(row, trial.SCALE[:len(columns)])])
                 else:
                     rows[index] = torch.full((len(columns),), torch.nan, dtype=torch.float64)
-        matrix[name] = torch.stack(rows)
+        matrix[name] = torch.stack(cast(list[torch.Tensor], rows))
     return matrix
 
 
@@ -84,6 +85,7 @@ def group_worker(task):
         model = MODEL_CLASS()
         vector_to_parameters(torch.tensor(weights, dtype=torch.float64), model.parameters())
     if phase == "fit":
+        assert model is not None
         try:
             outputs = group_predictions(design, model, phase=phase)
             terms = torch.stack([errors_for_group(design, outputs[name], scales) for name in model.names])
@@ -115,7 +117,13 @@ def run(folder, background, workers, max_fun, resume_weights=None, output_dir=No
     trial.SCALE = np.r_[trial.SCALE, 1000.]
     data = trial.initialize(folder, irrigations=("W1", "W2"),
                             uptake_ceiling=None if background == "author" else 7.2)
-    DESIGNS = {key: trial.Design(frame, key[1]) for key, frame in data.groupby(trial.KEY[:-1])}
+    # A multi-column groupby yields a tuple, but pandas types the key as Hashable.
+    # Annotating DESIGNS itself is a syntax error because the name is global.
+    designs: dict[tuple[str, int, str], trial.Design] = {}
+    for key, frame in data.groupby(trial.KEY[:-1]):
+        group = cast(tuple[str, int, str], key)
+        designs[group] = trial.Design(frame, group[1])
+    DESIGNS = designs
     BACKEND = setup_backend()
     train, test = trial.Design(data, 2019), trial.Design(data, 2020)
     train_keys = [key for key in DESIGNS if key[1] == 2019]
@@ -157,7 +165,9 @@ def run(folder, background, workers, max_fun, resume_weights=None, output_dir=No
             key = tuple(weights)
             if key not in cache:
                 grouped = dispatch(train_keys, "fit", weights, scales)
-                losses = sum(values[0] for _, values in grouped)
+                # sum() includes the integer start value 0, so the result is not always an array.
+                loss_rows = [np.asarray(values[0], dtype=float) for _, values in grouped]
+                losses = np.atleast_1d(np.sum(loss_rows, axis=0))
                 gradient = sum(values[1] for _, values in grouped)
                 # Light penalty on the neural weights.
                 penalty = .00015
@@ -206,6 +216,65 @@ def run(folder, background, workers, max_fun, resume_weights=None, output_dir=No
         "resumed_from": str(resume_weights) if resume_weights else None,
         "stress_grid": [round(i / 20, 2) for i in range(21)] if curve else None,
         "multiplier_curve": curve
+    }, indent=2) + "\n")
+    print(pd.DataFrame(scores).query("irrigation == 'all'").round(4).to_string(index=False), flush=True)
+
+
+def replay(folder, weights_path, output_dir, workers):
+    """Score a saved fit after dividing by its multiplier at zero stress.
+
+    The training command writes the raw network response. The crop-variable
+    report uses this re-anchored response, so the leaf share matches the stock
+    tables when shoot nitrogen stress is zero.
+    """
+    global DESIGNS, BACKEND, TUBER_TARGET, MODEL_CLASS, PARTITION_CLASS
+    start = perf_counter()
+    TUBER_TARGET = .014
+    trial.VARIABLES = [*trial.VARIABLES, "WST"]
+    trial.SCALE = np.r_[trial.SCALE, 1000.]
+    data = trial.initialize(folder, irrigations=("W1", "W2"), uptake_ceiling=7.2)
+    designs: dict[tuple[str, int, str], trial.Design] = {}
+    for key, frame in data.groupby(trial.KEY[:-1]):
+        group = cast(tuple[str, int, str], key)
+        designs[group] = trial.Design(frame, group[1])
+    DESIGNS = designs
+    BACKEND = setup_backend()
+    test = trial.Design(data, 2020)
+    test_keys = [key for key in DESIGNS if key[1] == 2020]
+    test_rows = group_ids(test, test_keys)
+    MODEL_CLASS = AnchoredLeafAllocationMLP
+    PARTITION_CLASS = LeafAllocation
+    model = MODEL_CLASS()
+    model.load_state_dict(torch.load(weights_path, map_location="cpu", weights_only=True))
+    vector = parameters_to_vector(model.parameters()).detach().numpy()
+    output = Path(output_dir)
+    output.mkdir(parents=True, exist_ok=True)
+    with mp.get_context("fork").Pool(workers, initializer=trial.quiet_worker) as pool:
+        raw = pool.map(group_worker, [(key, "test", vector, None) for key in test_keys], chunksize=1)
+        predictions = {}
+        for key, results in raw:
+            for name, prediction in results.items():
+                predictions.setdefault(name, np.full(test.observed.shape, np.nan))[test_rows[key]] = prediction
+    scores, matched = [], []
+    for name, predicted in predictions.items():
+        _, dates = trial.evaluation_rows(test, predicted, name)
+        matched.append(dates)
+        for irrigation in ("all", "W1", "W2"):
+            for metric in test.metrics(predicted, None if irrigation == "all" else irrigation):
+                scores.append(dict(model=name, year=2020, irrigation=irrigation, **metric))
+    grid = torch.linspace(0., 1., 21, dtype=torch.float64)
+    with torch.no_grad():
+        raw_zero = float(LeafAllocationMLP.forward(model, grid[:1]))
+        curve = [round(float(value), 4) for value in model(grid)]
+    pd.concat(matched, ignore_index=True).to_csv(output / "matched.csv", index=False)
+    pd.DataFrame(scores).to_csv(output / "scores.csv", index=False)
+    (output / "fit.json").write_text(json.dumps({
+        "training_year": 2019, "test_year": 2020, "background": "alternative",
+        "anchored_at_zero": True, "weights": str(weights_path),
+        "zero_stress_multiplier_before_anchoring": round(raw_zero, 6),
+        "runtime_seconds": perf_counter() - start,
+        "stress_grid": [round(i / 20, 2) for i in range(21)],
+        "multiplier_curve": curve,
     }, indent=2) + "\n")
     print(pd.DataFrame(scores).query("irrigation == 'all'").round(4).to_string(index=False), flush=True)
 

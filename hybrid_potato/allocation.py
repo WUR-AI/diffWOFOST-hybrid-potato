@@ -43,8 +43,15 @@ class LeafAllocationMLP(nn.Module):
         return torch.exp(log_multiplier.clamp(-3.5, 0.6))
 
     def relative_multiplier(self, stress):
-        """Re-anchor the fitted response to the stock leaf share at zero stress."""
-        return self(stress) / self(torch.zeros_like(stress))
+        """Divide by the zero-stress output so that value stays 1.
+
+        The fitted network can move the leaf share even when nitrogen stress is
+        zero. Dividing by that zero-stress output puts the multiplier back on
+        the development-stage leaf share, and keeps the learned shape.
+        """
+        raw = LeafAllocationMLP.forward(self, stress)
+        baseline = LeafAllocationMLP.forward(self, torch.zeros_like(stress))
+        return raw / baseline
 
     def for_simulation(self, members, with_stock):
         """Wrap this network for one batched crop run.
@@ -53,6 +60,19 @@ class LeafAllocationMLP(nn.Module):
         remaining values are a stock comparison and keep a multiplier of 1.
         """
         return BatchedLeafAllocation(self, members, with_stock)
+
+
+class AnchoredLeafAllocationMLP(LeafAllocationMLP):
+    """The saved network, divided by its multiplier at zero stress.
+
+    Training scores ``forward``. The crop-variable report scores this class,
+    so the multiplier is 1 when shoot nitrogen stress is 0.
+    """
+
+    names = ("free_anchored_at_zero",)
+
+    def forward(self, stress):
+        return self.relative_multiplier(stress)
 
 
 class BatchedLeafAllocation(nn.Module):
@@ -84,11 +104,14 @@ class LeafAllocation(DVS_Partitioning_N):
     nitrogen_parameters: SimpleNamespace | None = None
     critical_table: Afgen | None = None
 
-    def initialize(self, day, kiosk, parvalues, nn_model, nitrogen_parameters, shape=None):
-        super().initialize(day, kiosk, parvalues, shape)
+    def initialize(self, day, kiosk, parameters, shape=None, *, nn_model: nn.Module | None = None,
+                   nitrogen_parameters: SimpleNamespace | None = None):
+        super().initialize(day, kiosk, parameters, shape)
+        if not isinstance(nn_model, nn.Module):
+            raise TypeError("LeafAllocation requires nn_model")
         self.nn_model = nn_model
         self.nitrogen_parameters = nitrogen_parameters
-        self.critical_table = Afgen(parvalues["NMAXLV_TB"])
+        self.critical_table = Afgen(parameters["NMAXLV_TB"])
 
     def calc_rates(self, day, drv):
         base = super().calc_rates(day, drv)
@@ -110,7 +133,9 @@ class LeafAllocation(DVS_Partitioning_N):
             torch.ones_like(gap),
         )
         share = base.FS + base.FO
-        leaf_fraction = torch.where(share > 0, base.FL * self.nn_model(1.0 - index), base.FL)
+        network = self.nn_model
+        assert isinstance(network, nn.Module)
+        leaf_fraction = torch.where(share > 0, base.FL * network(1.0 - index), base.FL)
         remainder = 1.0 + (base.FL - leaf_fraction) / torch.where(share > 0, share, torch.ones_like(share))
         self._set_partitioning_states(base.FR, leaf_fraction, base.FS * remainder, base.FO * remainder)
         self._check_partitioning()
@@ -118,7 +143,11 @@ class LeafAllocation(DVS_Partitioning_N):
 
 
 def fit_allocation(inputs, output, workers, evaluations, seed):
-    """Fit the network through diffWOFOST on 2019 data and score it on 2020."""
+    """Fit the network through diffWOFOST on 2019 data and score it on 2020.
+
+    The score uses the raw network. That response can differ from 1 at zero
+    stress. Use ``replay_allocation`` for the curve in the crop-variable report.
+    """
     from . import train as diff_train
 
     output.mkdir(parents=True, exist_ok=True)
@@ -132,14 +161,34 @@ def fit_allocation(inputs, output, workers, evaluations, seed):
             diff_train.run(inputs, "alternative", workers, evaluations, output_dir=output)
 
 
+def replay_allocation(inputs, weights, output, workers):
+    """Score saved weights with the multiplier divided by its zero-stress value."""
+    from . import train as diff_train
+
+    torch.set_num_threads(1)
+    expand = os.path.expanduser
+    with tempfile.TemporaryDirectory(prefix="tenden-allocation-replay-") as home:
+        with patch("os.path.expanduser", side_effect=lambda path: home if path == "~" else expand(path)):
+            diff_train.replay(inputs, weights, output, workers)
+
+
 if __name__ == "__main__":
     from .paths import DATA, RESULTS
 
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", type=Path, default=DATA)
-    parser.add_argument("--output", type=Path, default=RESULTS / "allocation_refit")
+    parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--evaluations", type=int, default=20)
     parser.add_argument("--seed", type=int, default=13)
+    parser.add_argument(
+        "--replay", type=Path, default=None,
+        help="Score this saved allocation_weights.pt after dividing by the zero-stress multiplier",
+    )
     args = parser.parse_args()
-    fit_allocation(args.inputs, args.output, args.workers, args.evaluations, args.seed)
+    if args.replay is not None:
+        output = args.output or (RESULTS / "diff_free_anchored")
+        replay_allocation(args.inputs, args.replay, output, args.workers)
+    else:
+        output = args.output or (RESULTS / "allocation_refit")
+        fit_allocation(args.inputs, output, args.workers, args.evaluations, args.seed)

@@ -57,7 +57,7 @@ def stage_dependent_demand(module, target=tuber_target):
     return patch.object(cls, "calc_rates", namespace["calc_rates"])
 
 
-def initialize(folder, irrigations=("W2",), uptake_ceiling=7.2):
+def initialize(folder, irrigations=("W2",), uptake_ceiling: float | None = 7.2):
     global PCSE, WEATHER, TRIALS, PARAMETER_SETS
     import pcse
     from pcse.base import ParameterProvider

@@ -28,15 +28,20 @@ The report compares five models.
 
 Saved weights for model 3 are in `results/diff_free_alternative`. Models 1 and 2 have no learned weights. Saved weights for models 4 and 5 are in `results/lstm_runs`.
 
+Model 3 in the report is that saved network divided by its value at zero stress, so the multiplier starts at 1. The checkpoint itself is about 0.886 there. Training writes the raw response. Replay writes the report response.
+
+PCSE must be exactly 6.1.0. Both workflows reject any other version.
+
 ## Run
 
 ```bash
 pip install -e .
 python -m hybrid_potato.allocation --inputs data --output results/allocation_refit
+python -m hybrid_potato.allocation --replay results/diff_free_alternative/allocation_weights.pt --output results/diff_free_anchored
 python -m hybrid_potato.lstm --inputs data --output results/lstm_runs
 ```
 
-Refitting uses 2019 and scores 2020. The saved runs are already in `results/`.
+Refitting uses 2019 and scores 2020 with the raw multiplier. The replay command scores the same weights on 2020 after dividing by the zero-stress multiplier. The saved runs are already in `results/`.
 
 ## Licence
 
