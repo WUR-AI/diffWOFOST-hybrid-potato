@@ -13,7 +13,7 @@ hybrid models receive a network.
 
 | Path | Contents |
 | --- | --- |
-| `hybrid_potato/` | Trial loader, crop component, trainer, and the canopy LSTMs |
+| `hybrid_potato/` | Trial loader, crop component, and trainer |
 | `data/` | Corrected fertiliser schedules and the published trial inputs |
 | `results/` | 2019 fits scored on 2020 |
 | `docs/tenden_nitrogen_process_learning_crop_variables.pdf` | 2020 comparison for the five models below |
@@ -26,7 +26,7 @@ The report compares five models.
 4. An LSTM for six crop variables.
 5. The same LSTM with one growth phase and one decline phase for leaf area and leaf mass.
 
-Saved weights for model 3 are in `results/diff_free_alternative`. Saved LSTM weights for models 4 and 5 are in `results/lstm_constraint_comparison`. Models 1 and 2 have no learned weights.
+Saved weights for model 3 are in `results/diff_free_alternative`. Models 1 and 2 have no learned weights. Models 4 and 5 are the six-output LSTMs in the report.
 
 ## Run
 
@@ -35,10 +35,7 @@ pip install -e .
 python -m hybrid_potato.allocation --inputs data --output results/allocation_refit
 ```
 
-Refitting uses 2019 and scores 2020. The saved runs are already in `results/`.
-
-Retraining the season LSTM also needs the daily Herman reference at
-`data/pcse610-herman-corrected/daily.csv`. That export is not in this repository.
+Refitting uses 2019 and scores 2020. The saved run is already in `results/`.
 
 ## Licence
 

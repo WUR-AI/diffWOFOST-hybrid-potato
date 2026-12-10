@@ -1,7 +1,0 @@
-model,seed,width,epochs,parameters,leaf_mass_peak_GDD,LAI_peak_GDD
-ordinary,13,8,105,1426,,
-ordinary,37,8,105,1426,,
-ordinary,61,8,105,1426,,
-constrained,13,32,14,8838,1103.3851318359375,1081.875
-constrained,37,32,14,8838,1107.337646484375,1079.3358154296875
-constrained,61,32,14,8838,1085.4656982421875,1075.599853515625
