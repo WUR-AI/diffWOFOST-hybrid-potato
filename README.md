@@ -17,7 +17,6 @@ hybrid models receive a network.
 | `data/` | Corrected fertiliser schedules and the published trial inputs |
 | `results/` | 2019 fits scored on 2020 |
 | `notebooks/nitrogen_response.ipynb` | The 2020 comparison |
-| `notebooks/process_learning.ipynb` | Earlier working notes; paths in that notebook refer to the old layout |
 
 `results/diff_author` is the published Berghuijs run. `results/diff_alternative`
 is the one-parameter decay. `results/diff_direct_alternative` is the monotone
