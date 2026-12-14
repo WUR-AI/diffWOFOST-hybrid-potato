@@ -34,7 +34,7 @@ The multipliers declined across the simulated nitrogen stress range even though 
 
 ## Code and seasonal plots
 
-- [Allocation notebook](docs/notebooks/learned_allocation.ipynb) — the partitioning class, the training loss, and the learned rule. [Open it in Colab](https://colab.research.google.com/github/WUR-AI/diffWOFOST-hybrid-potato/blob/3e96bf36b6d1b6c222849be88195d966dde7dd4e/docs/notebooks/learned_allocation.ipynb).
+- [Allocation notebook](docs/notebooks/learned_allocation.ipynb) — the partitioning class, the training loss, and the learned rule. [Open it in Colab](https://colab.research.google.com/github/WUR-AI/diffWOFOST-hybrid-potato/blob/44ccd0d3c8d029a3dbed4730d1b9255d63b25ce9/docs/notebooks/learned_allocation.ipynb).
 - [Seasonal crop-variable PDF](https://github.com/WUR-AI/diffWOFOST-hybrid-potato/blob/3e96bf36b6d1b6c222849be88195d966dde7dd4e/docs/tenden_nitrogen_process_learning_crop_variables.pdf) — daily trajectories for all site–cultivar combinations in 2019 and 2020. The plots compare the two WOFOST variants and the field data; the LSTM appears in the score summaries.
 - [2020 RMSE and bias by site, cultivar, irrigation and nitrogen rate](results/manuscript/2020_errors_by_stratum_and_seed.csv) and [harvest N2–N0 contrasts](results/manuscript/2020_harvest_n2_minus_n0.csv).
 - Fit the allocation network with `python -m hybrid_potato.train_shoot_allocation` and the LSTM with `python -m hybrid_potato.lstm`. Replay the saved weights with `python -m hybrid_potato.replay_figure3`. The scripts document the loss, the optimizer and the files they write.
