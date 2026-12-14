@@ -68,8 +68,8 @@ def initialize(folder, irrigations=("W2",), uptake_ceiling: float | None = 7.2):
     from pcse.models import Wofost81_NWLP_MLWB_SNOMIN
     from pcse.util import Afgen
 
-    if pcse.__version__ != "6.1.0":
-        raise RuntimeError("The fixed benchmarks use PCSE 6.1.0")
+    if pcse.__version__ not in {"6.1.0", "6.1.1"}:
+        raise RuntimeError("The case study requires PCSE 6.1.0 or 6.1.1")
     PCSE = SimpleNamespace(provider=ParameterProvider, model=Wofost81_NWLP_MLWB_SNOMIN,
                            wofost81=wofost81, leaf=leaf_dynamics, demand=n_demand_uptake,
                            prepare_states=prepare_states)

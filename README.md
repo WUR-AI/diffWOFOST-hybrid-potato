@@ -44,7 +44,7 @@ Saved weights and scores for model 3 are in `results/anchored_refit`. Models 1 a
 
 The report uses a multiplier of 1 at zero nitrogen stress, so the leaf share equals the stock WOFOST share at that point. The report fit enforces this during training and evaluation. It starts from the earlier allocation fit in `results/diff_free_alternative` and uses only 2019 observations during refitting.
 
-PCSE must be exactly 6.1.0. Both workflows reject any other version.
+The manuscript environment uses PCSE 6.1.1 with the pinned diffWOFOST revision. The earlier experiments used PCSE 6.1.0.
 
 ## Run
 

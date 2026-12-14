@@ -19,7 +19,7 @@ dependencies = [
     "pyyaml",
     "openpyxl",
     "torch",
-    "pcse==6.1.0",
+    "pcse==6.1.1",
     "diffwofost @ git+https://github.com/WUR-AI/diffWOFOST.git@d7f4e65e35bc7af6b6c4fa1953c2527ec4c3777c",
 ]
 
