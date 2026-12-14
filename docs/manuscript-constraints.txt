@@ -1,0 +1,9 @@
+# Versions used for replay (Python 3.12).
+torch==2.11.0
+pcse==6.1.0
+numpy==2.4.3
+pandas==3.0.1
+scipy==1.18.1
+PyYAML==6.0.3
+openpyxl==3.1.5
+matplotlib==3.10.8

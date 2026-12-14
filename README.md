@@ -1,5 +1,19 @@
 # diffWOFOST hybrid potato
 
+## Manuscript reproduction
+
+Start with [the Figure 3 notebook](docs/reproduce_figure3.ipynb). It reruns the
+two-output leaf and stem allocation fit, the corresponding WOFOST baseline,
+and the ordinary LSTM from the saved model weights. It regenerates the data
+panels of Figure 3 and exports overall and stratified errors and biases.
+
+In Google Colab, open the notebook from this repository and select **Run all**.
+The setup cell fetches the repository and installs the pinned dependencies into
+an isolated environment. The notebook writes the vector figure and CSV files
+to results/manuscript_replay; download these before closing the session.
+
+The leaf-only report and commands below describe earlier experiments.
+
 A leaf-allocation study on the Ten Den potato trials. A small network sits inside
 WOFOST 8.1/SNOMIN and changes the leaf share as a function of shoot nitrogen
 stress. The crop model is [diffWOFOST](https://github.com/WUR-AI/diffWOFOST)
