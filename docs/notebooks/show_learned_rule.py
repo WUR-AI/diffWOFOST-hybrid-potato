@@ -5,7 +5,11 @@ only loads the saved weights and shows what that rule does to the stock
 allocation table. It does not refit the model.
 """
 from pathlib import Path
+import os
 import sys
+
+# Colab sets an inline backend that this standalone interpreter does not provide.
+os.environ["MPLBACKEND"] = "Agg"
 
 import matplotlib.pyplot as plt
 import numpy as np
