@@ -12,7 +12,13 @@ The setup cell fetches the repository and installs the pinned dependencies into
 an isolated environment. The notebook writes the vector figure and CSV files
 to results/manuscript_replay; download these before closing the session.
 
-The leaf-only report and commands below describe earlier experiments.
+The [crop-variable report](docs/tenden_nitrogen_process_learning_crop_variables.pdf)
+shows daily trajectories for the two WOFOST configurations in both trial years,
+with the LSTM included in the score summaries. The notebook also offers an
+optional refit of the two-output allocation network, initialized either from
+the earlier leaf checkpoint or from a new seed.
+
+The commands below for the leaf-only fit describe an earlier experiment.
 
 A leaf-allocation study on the Ten Den potato trials. A small network sits inside
 WOFOST 8.1/SNOMIN and changes the leaf share as a function of shoot nitrogen
@@ -30,9 +36,9 @@ hybrid models receive a network.
 | `hybrid_potato/` | Trial loader, leaf-allocation component, and the six-output LSTM |
 | `data/` | Corrected fertiliser schedules and the published trial inputs |
 | `results/` | 2019 fits scored on 2020 |
-| `docs/tenden_nitrogen_process_learning_crop_variables.pdf` | 2020 comparison for the five models below |
+| `docs/tenden_nitrogen_process_learning_crop_variables.pdf` | Final leaf-and-stem allocation and LSTM comparison, with 2019 and 2020 trajectories |
 
-The report compares five models.
+The earlier leaf-only experiment compared five models.
 
 1. Berghuijs rerun. Published crop and soil inputs, with the corrected fertiliser schedule.
 2. Berghuijs plus uptake and tuber target. Maximum nitrogen uptake is 7.2 kg N/ha/day and the tuber nitrogen target is 1.4% of dry matter.
@@ -42,7 +48,7 @@ The report compares five models.
 
 Saved weights and scores for model 3 are in `results/anchored_refit`. Models 1 and 2 have no learned weights. Saved weights for models 4 and 5 are in `results/lstm_runs`.
 
-The report uses a multiplier of 1 at zero nitrogen stress, so the leaf share equals the stock WOFOST share at that point. The report fit enforces this during training and evaluation. It starts from the earlier allocation fit in `results/diff_free_alternative` and uses only 2019 observations during refitting.
+That leaf-only fit uses a multiplier of 1 at zero nitrogen stress and enforces this during training and evaluation. It starts from the earlier allocation fit in `results/diff_free_alternative` and uses only 2019 observations during refitting.
 
 The manuscript environment uses PCSE 6.1.1 with the pinned diffWOFOST revision. The earlier experiments used PCSE 6.1.0.
 

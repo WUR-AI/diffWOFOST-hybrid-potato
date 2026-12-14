@@ -22,7 +22,7 @@ TUBER_TARGET = .014
 
 
 class ShootAllocationNetwork(nn.Module):
-    """The final one-input, two-output network used in Figure 3."""
+    """Map shoot nitrogen stress to leaf and stem allocation multipliers."""
 
     def __init__(self):
         super().__init__()
@@ -101,20 +101,20 @@ def observation_windows(raw):
     return frame.merge(peaks.rename(columns={"date": "peak"}), on=lstm.GROUP, validate="m:1")
 
 
-def replay(root):
+def replay(root, allocation_weights=None):
     """Run archived fits against author inputs without downloading or fitting weights."""
     root = Path(root)
     torch.set_num_threads(1)
     expand = os.path.expanduser
     with tempfile.TemporaryDirectory(prefix="tenden-replay-") as home:
         with patch("os.path.expanduser", side_effect=lambda path: home if path == "~" else expand(path)):
-            return _replay(root)
+            return _replay(root, allocation_weights)
 
 
-def _replay(root):
+def _replay(root, allocation_weights):
     raw, covariates = lstm.read_inputs(root / "data")
     frames = observation_windows(raw)
-    checkpoint = root / "results/manuscript/roots_and_tubers.pt"
+    checkpoint = allocation_weights or root / "results/manuscript/roots_and_tubers.pt"
     network = ShootAllocationNetwork()
     network.load_state_dict(torch.load(checkpoint, weights_only=True, map_location="cpu"))
     network.eval()
