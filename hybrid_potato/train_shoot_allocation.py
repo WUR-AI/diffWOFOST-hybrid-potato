@@ -10,9 +10,10 @@ from the start by 0.00005. Tuber yield is not in the loss.
     python -m hybrid_potato.train_shoot_allocation --root . \\
         --output results/manuscript_replay/refit
 
-The reported scores use results/manuscript/roots_and_tubers.pt. A new fit
-writes refit_weights.pt and refit_trace.csv. Training uses forked CPU workers,
-so run it on Linux or in Colab.
+Training starts from the published weights in
+results/manuscript/roots_and_tubers.pt. A new fit writes refit_weights.pt and
+refit_trace.csv. Training uses forked CPU workers, so run it on Linux or in
+Colab.
 """
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from multiprocessing import get_context
@@ -41,15 +42,8 @@ simulation = partitioning = training_groups = None
 def initialize_network(root, seed):
     torch.manual_seed(seed)
     network = ShootAllocationNetwork()
-    from .allocation import LeafAllocationMLP
-
-    reference = LeafAllocationMLP()
-    reference.load_state_dict(torch.load(
-        root / "results/anchored_refit/allocation_weights.pt", weights_only=True))
-    with torch.no_grad():
-        network.hidden.load_state_dict(reference.hidden.state_dict())
-        network.head.weight[0].copy_(reference.out.weight[0])
-        network.head.weight[1].copy_(.15 * reference.out.weight[0])
+    network.load_state_dict(torch.load(
+        root / "results/manuscript/roots_and_tubers.pt", weights_only=True, map_location="cpu"))
     return network
 
 
