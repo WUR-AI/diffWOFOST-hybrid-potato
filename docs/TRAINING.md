@@ -1,6 +1,6 @@
 # Training and replay
 
-The [case study](CASE_STUDY.md) describes the trials, model changes, and results. The [notebook](reproduce_figure3.ipynb) replays the saved models by default. This guide gives the commands for replay and refitting.
+The [case study](CASE_STUDY.md) describes the trials, model changes, and results. The [allocation notebook](notebooks/learned_allocation.ipynb) walks through the partitioning class and the training loss. The [replay notebook](reproduce_figure3.ipynb) regenerates the comparison figure from the saved weights. This guide gives the commands for replay and refitting.
 
 ## Install
 

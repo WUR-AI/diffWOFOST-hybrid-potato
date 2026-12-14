@@ -32,7 +32,7 @@ The multipliers declined across the simulated nitrogen stress range even though 
 
 ## Results and replay
 
-- [Open the case-study notebook in Colab](https://colab.research.google.com/github/WUR-AI/diffWOFOST-hybrid-potato/blob/6e4957eacad8b79ed727c0176e176b832424e4c2/docs/reproduce_figure3.ipynb).
+- [Allocation notebook](notebooks/learned_allocation.ipynb) — the partitioning class, the training loss, and the learned rule. [Open it in Colab](https://colab.research.google.com/github/WUR-AI/diffWOFOST-hybrid-potato/blob/codex/colab-potato-reproduction/docs/notebooks/learned_allocation.ipynb).
 - [Download the crop-variable PDF](tenden_nitrogen_process_learning_crop_variables.pdf) for seasonal trajectories for all site–cultivar combinations in both years. Its plots compare the two WOFOST variants and the field data; the LSTM appears in the score summaries.
 - [2020 RMSE and bias by site, cultivar, irrigation and nitrogen rate](../results/manuscript/2020_errors_by_stratum_and_seed.csv) and [harvest N2–N0 contrasts](../results/manuscript/2020_harvest_n2_minus_n0.csv). The replay also exports predictions at individual treatment dates.
 - [Run or refit the models](TRAINING.md).
