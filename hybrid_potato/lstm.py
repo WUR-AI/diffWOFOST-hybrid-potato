@@ -4,8 +4,20 @@ One recurrent state predicts leaf mass, leaf area, stem mass, tuber mass, leaf
 nitrogen and tuber nitrogen. Combined shoot and tuber mass is the sum of the
 three organ masses. The constrained network gives leaf mass and leaf area a
 single growth phase and a single decline phase.
+
+Within 2019 the fit holds aside Lelystad Innovator and Vredepeel Festien for
+validation, and compares 8, 16 and 32 units across seeds 13, 37 and 61. AdamW
+uses a learning rate of 0.006 and weight decay of 0.003, with the gradient norm
+clipped at 1. A candidate stops after 35 epochs without a validation improvement
+of at least 0.0001. The selected width is then refit on all of 2019. The loss
+combines scaled state errors and paired N2–N0 contrasts, including tuber dry
+matter. The case study uses the ordinary network. This command also fits the
+constrained network.
+
+    python -m hybrid_potato.lstm --inputs data \\
+        --output results/manuscript_replay/lstm_refit
 """
-from argparse import ArgumentParser
+from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from datetime import timedelta
 import json
 import os
@@ -302,7 +314,7 @@ def main(folder, output):
 
 
 if __name__ == "__main__":
-    parser = ArgumentParser(description=__doc__)
+    parser = ArgumentParser(description=__doc__, formatter_class=RawDescriptionHelpFormatter)
     parser.add_argument("--inputs", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=RESULTS / "lstm_runs")
     args = parser.parse_args()

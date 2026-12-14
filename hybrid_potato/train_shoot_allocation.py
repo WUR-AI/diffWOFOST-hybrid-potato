@@ -1,5 +1,20 @@
-"""Refit the leaf-and-stem allocation network to the 2019 observations."""
-from argparse import ArgumentParser
+"""Fit one leaf-and-stem allocation network on the 2019 potato trials.
+
+WOFOST parameters stay fixed. For LAI, leaf dry matter and stem dry matter,
+through each group's observed N2 canopy peak, the loss adds the mean squared
+standardized residual to the squared error of the paired N2–N0 contrast.
+Scales are 1.0 m²/m², 0.4 t/ha and 0.5 t/ha. Site–cultivar groups have equal
+weight. L-BFGS-B keeps every weight inside ±7 and penalizes squared distance
+from the start by 0.00005. Tuber yield is not in the loss.
+
+    python -m hybrid_potato.train_shoot_allocation --root . \\
+        --output results/manuscript_replay/refit
+
+The reported scores use results/manuscript/roots_and_tubers.pt. A new fit
+writes refit_weights.pt and refit_trace.csv. Training uses forked CPU workers,
+so run it on Linux or in Colab.
+"""
+from argparse import ArgumentParser, RawDescriptionHelpFormatter
 from multiprocessing import get_context
 import os
 from pathlib import Path
@@ -23,24 +38,18 @@ REGULARIZATION = .00005
 simulation = partitioning = training_groups = None
 
 
-def initialize_network(root, initialization, seed):
+def initialize_network(root, seed):
     torch.manual_seed(seed)
     network = ShootAllocationNetwork()
-    if initialization == "leaf-checkpoint":
-        from .allocation import LeafAllocationMLP
+    from .allocation import LeafAllocationMLP
 
-        reference = LeafAllocationMLP()
-        reference.load_state_dict(torch.load(
-            root / "results/anchored_refit/allocation_weights.pt", weights_only=True))
-        with torch.no_grad():
-            network.hidden.load_state_dict(reference.hidden.state_dict())
-            network.head.weight[0].copy_(reference.out.weight[0])
-            network.head.weight[1].copy_(.15 * reference.out.weight[0])
-    else:
-        # Start near the stock allocation, on the side where the output clamp
-        # allows gradients for positive stress. Subsequent weights are unconstrained in sign.
-        with torch.no_grad():
-            network.head.weight.copy_(-.05 * network.hidden.weight.T)
+    reference = LeafAllocationMLP()
+    reference.load_state_dict(torch.load(
+        root / "results/anchored_refit/allocation_weights.pt", weights_only=True))
+    with torch.no_grad():
+        network.hidden.load_state_dict(reference.hidden.state_dict())
+        network.head.weight[0].copy_(reference.out.weight[0])
+        network.head.weight[1].copy_(.15 * reference.out.weight[0])
     return network
 
 
@@ -82,7 +91,7 @@ def train_case(task):
     return float(value.detach()), parameters_to_vector(gradients).detach().numpy()
 
 
-def refit(root, output, initialization, seed, evaluations, workers):
+def refit(root, output, seed, evaluations, workers):
     global simulation, partitioning, training_groups
     torch.set_num_threads(1)
     experiment.VARIABLES = list(TARGETS)
@@ -93,7 +102,7 @@ def refit(root, output, initialization, seed, evaluations, workers):
         frame[variable] /= 1000.
     training_groups = dict(tuple(frame.groupby(["site", "year", "cultivar"])))
     simulation, partitioning = setup_backend(), partitioning_component()
-    model = initialize_network(root, initialization, seed)
+    model = initialize_network(root, seed)
     start = parameters_to_vector(model.parameters()).detach().numpy().copy()
     output.mkdir(parents=True, exist_ok=True)
     trace = []
@@ -109,7 +118,7 @@ def refit(root, output, initialization, seed, evaluations, workers):
             derivative = np.mean(gradient, axis=0) + 2. * REGULARIZATION * change
             if not np.isfinite(value) or not np.isfinite(derivative).all():
                 raise FloatingPointError("Non-finite training loss or gradient")
-            trace.append(dict(step=len(trace)+1, loss=value, initialization=initialization, seed=seed))
+            trace.append(dict(step=len(trace)+1, loss=value, seed=seed))
             pd.DataFrame(trace).to_csv(output / "refit_trace.csv", index=False)
             print(f"Evaluation {len(trace)}: loss = {value:.5f}", flush=True)
             if value < best:
@@ -126,10 +135,9 @@ def refit(root, output, initialization, seed, evaluations, workers):
 
 
 def main():
-    parser = ArgumentParser(description=__doc__)
+    parser = ArgumentParser(description=__doc__, formatter_class=RawDescriptionHelpFormatter)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--initialization", choices=("leaf-checkpoint", "random"), default="leaf-checkpoint")
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--evaluations", type=int, default=20)
     parser.add_argument("--workers", type=int, default=2)
@@ -139,7 +147,7 @@ def main():
     expand = os.path.expanduser
     with tempfile.TemporaryDirectory(prefix="tenden-refit-") as home:
         with patch("os.path.expanduser", side_effect=lambda path: home if path == "~" else expand(path)):
-            refit(args.root, args.output, args.initialization, args.seed, args.evaluations, args.workers)
+            refit(args.root, args.output, args.seed, args.evaluations, args.workers)
 
 
 if __name__ == "__main__":
